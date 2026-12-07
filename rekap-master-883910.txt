@@ -2,3 +2,4 @@ Minggu 1 (Paket 01): EAS1
 Minggu 2 (Paket 02): SKD01
 Minggu 3 (Paket 03): MEDA
 Minggu 4 (Paket 04): 718SA
+Minggu 5 (Paket 05): 123MO
