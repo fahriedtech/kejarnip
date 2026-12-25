@@ -1,156 +1,381 @@
 <!DOCTYPE html>
-<html lang="id" class="scroll-smooth">
+<html lang="id">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Simulasi Try Out SKD CPNS 2026 sistem CAT mandiri mengacu kisi-kisi terbaru oleh Pak Fahri. Dapatkan token latihan, katalog modul, skor real-time, dan pembahasan." />
-  <title>Try Out SKD CPNS 2026 &amp; Katalog Modul — SiapCPNS by Pak Fahri</title>
+  <meta name="description" content="Portal Try Out CAT SKD CPNS 2026, Materi & Soal Siap Cetak, Kode Langganan, dan Klaim Token Gratis — SiapCPNS by Pak Fahri." />
+  <title>SiapCPNS 2026 — Portal Try Out &amp; Materi by Pak Fahri</title>
   <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
-    body { font-family: 'Plus Jakarta Sans', sans-serif; }
-    details > summary { list-style: none; }
-    details > summary::-webkit-details-marker { display: none; }
-  </style>
-</head>
-<body class="bg-slate-50 text-slate-800 antialiased selection:bg-blue-600 selection:text-white">
+    :root {
+      --glass-bg: linear-gradient(145deg, rgba(255, 255, 255, 0.86) 0%, rgba(255, 255, 255, 0.58) 100%);
+      --glass-border: rgba(255, 255, 255, 0.92);
+    }
 
-  <!-- Top Bar Informatif -->
-  <div class="sticky top-0 z-40 bg-amber-400 text-slate-950 text-xs sm:text-sm font-bold text-center py-2 px-4 shadow-sm">
-    Update Mingguan: Simulasi CAT SKD CPNS 2026 &amp; Katalog Modul Belajar Mandiri
+    * {
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: #eef4fc;
+      background-image:
+        radial-gradient(at 12% 8%, rgba(56, 189, 248, 0.24) 0px, transparent 48%),
+        radial-gradient(at 88% 12%, rgba(99, 102, 241, 0.22) 0px, transparent 48%),
+        radial-gradient(at 80% 88%, rgba(251, 191, 36, 0.16) 0px, transparent 46%),
+        radial-gradient(at 15% 85%, rgba(16, 185, 129, 0.16) 0px, transparent 46%);
+      background-attachment: fixed;
+    }
+
+    /* Subtle architectural light grid */
+    .bg-mesh-grid {
+      background-image:
+        linear-gradient(to right, rgba(30, 58, 138, 0.035) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(30, 58, 138, 0.035) 1px, transparent 1px);
+      background-size: 36px 36px;
+      mask-image: radial-gradient(ellipse 80% 70% at 50% 40%, #000 45%, transparent 100%);
+      -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 40%, #000 45%, transparent 100%);
+    }
+
+    /* Floating ambient 3D light orbs */
+    @keyframes floatOrb {
+      0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+      50% { transform: translate3d(16px, -18px, 0) scale(1.06); }
+    }
+    .orb-float {
+      animation: floatOrb 12s ease-in-out infinite;
+    }
+    .orb-float-slow {
+      animation: floatOrb 16s ease-in-out infinite reverse;
+    }
+
+    /* Frosted Glass Card with 3D specular edge & mouse light */
+    .glass-card {
+      position: relative;
+      background: var(--glass-bg);
+      backdrop-filter: blur(22px) saturate(165%);
+      -webkit-backdrop-filter: blur(22px) saturate(165%);
+      border: 1px solid var(--glass-border);
+      box-shadow:
+        0 14px 36px -14px rgba(15, 23, 42, 0.12),
+        0 4px 12px -4px rgba(37, 99, 235, 0.06),
+        inset 0 1.5px 0 rgba(255, 255, 255, 0.95),
+        inset 0 -1px 0 rgba(148, 163, 184, 0.14);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+                  box-shadow 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+                  border-color 0.28s ease;
+      overflow: hidden;
+    }
+
+    .glass-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background: radial-gradient(
+        340px circle at var(--mx, 50%) var(--my, 0%),
+        rgba(255, 255, 255, 0.65),
+        transparent 62%
+      );
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      pointer-events: none;
+    }
+
+    .glass-card:hover::before {
+      opacity: 1;
+    }
+
+    .glass-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(255, 255, 255, 1);
+      box-shadow:
+        0 24px 48px -16px rgba(15, 23, 42, 0.16),
+        0 8px 20px -6px rgba(37, 99, 235, 0.10),
+        inset 0 1.5px 0 rgba(255, 255, 255, 1);
+    }
+
+    .glass-card:active {
+      transform: translateY(-1px) scale(0.99);
+    }
+
+    /* Glass Pill / Header Bar */
+    .glass-bar {
+      background: rgba(255, 255, 255, 0.72);
+      backdrop-filter: blur(18px) saturate(160%);
+      -webkit-backdrop-filter: blur(18px) saturate(160%);
+      border: 1px solid rgba(255, 255, 255, 0.88);
+      box-shadow:
+        0 8px 24px -10px rgba(15, 23, 42, 0.09),
+        inset 0 1px 0 rgba(255, 255, 255, 0.95);
+    }
+
+    /* 3D Glossy Illuminated Icon Squircles */
+    .icon-3d {
+      position: relative;
+      border-radius: 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      overflow: hidden;
+      box-shadow:
+        inset 0 2px 3px rgba(255, 255, 255, 0.6),
+        inset 0 -4px 7px rgba(0, 0, 0, 0.22);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .icon-3d::after {
+      content: "";
+      position: absolute;
+      top: -28%;
+      left: -15%;
+      width: 130%;
+      height: 62%;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.45) 0%, rgba(255, 255, 255, 0.04) 100%);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    .glass-card:hover .icon-3d {
+      transform: scale(1.06) translateY(-1px);
+    }
+
+    .icon-3d-blue {
+      background: linear-gradient(145deg, #38bdf8 0%, #2563eb 52%, #1e3a8a 100%);
+      box-shadow:
+        0 12px 24px -6px rgba(37, 99, 235, 0.48),
+        inset 0 2px 3px rgba(255, 255, 255, 0.6),
+        inset 0 -4px 8px rgba(15, 23, 42, 0.28);
+    }
+
+    .icon-3d-emerald {
+      background: linear-gradient(145deg, #34d399 0%, #059669 55%, #065f46 100%);
+      box-shadow:
+        0 12px 24px -6px rgba(5, 150, 105, 0.45),
+        inset 0 2px 3px rgba(255, 255, 255, 0.58),
+        inset 0 -4px 8px rgba(6, 78, 59, 0.28);
+    }
+
+    .icon-3d-amber {
+      background: linear-gradient(145deg, #fde047 0%, #f59e0b 52%, #b45309 100%);
+      box-shadow:
+        0 12px 24px -6px rgba(245, 158, 11, 0.45),
+        inset 0 2px 3px rgba(255, 255, 255, 0.72),
+        inset 0 -4px 8px rgba(120, 53, 15, 0.28);
+    }
+
+    .icon-3d-violet {
+      background: linear-gradient(145deg, #c084fc 0%, #7c3aed 52%, #4c1d95 100%);
+      box-shadow:
+        0 12px 24px -6px rgba(124, 58, 237, 0.45),
+        inset 0 2px 3px rgba(255, 255, 255, 0.6),
+        inset 0 -4px 8px rgba(46, 16, 101, 0.3);
+    }
+
+    /* Glass Modal Surface */
+    .glass-modal {
+      background: linear-gradient(160deg, rgba(255, 255, 255, 0.96) 0%, rgba(248, 250, 252, 0.92) 100%);
+      backdrop-filter: blur(28px) saturate(180%);
+      -webkit-backdrop-filter: blur(28px) saturate(180%);
+      border: 1px solid rgba(255, 255, 255, 0.95);
+      box-shadow:
+        0 30px 60px -15px rgba(15, 23, 42, 0.28),
+        inset 0 1px 0 rgba(255, 255, 255, 1);
+      animation: modalPop 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @keyframes modalPop {
+      from { opacity: 0; transform: translateY(10px) scale(0.97); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    /* Subtle dark glass token box */
+    .token-vault {
+      background: linear-gradient(145deg, #0f172a 0%, #1e293b 100%);
+      box-shadow:
+        0 12px 28px -8px rgba(15, 23, 42, 0.4),
+        inset 0 1px 0 rgba(255, 255, 255, 0.14);
+    }
+  </style>
+<style>
+body{margin:0;height:100dvh;overflow:hidden;background:linear-gradient(100deg,#7452f2,#a78bfa 55%,#f3eaff)!important}
+.wrap{height:100dvh;padding:clamp(8px,3vw,36px);box-sizing:border-box;display:flex}
+.stage{position:relative;flex:1;max-width:1120px;margin:auto;height:100%;max-height:700px;background:#000;border-radius:26px;overflow:hidden;box-shadow:0 30px 50px -12px #1a0b4d99;color:#fff;touch-action:none;display:flex;flex-direction:column}
+.nav{position:relative;z-index:3;background:linear-gradient(90deg,#e9ddff,#7452f2 80%);padding:8px 14px}
+.brand{display:flex;justify-content:space-between;align-items:center;font-weight:800;color:#24124f;font-size:15px}
+.brand a{color:#fff;font-size:12px;border:1.5px solid #fff;border-radius:9px;padding:4px 12px}
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin-top:6px}
+.tabs button{font-size:12px;font-weight:700;padding:6px 2px;border-radius:8px;color:#fff;background:#24124f55}
+.tabs button[aria-current="true"]{background:#fff;color:#4c1d95}
+.body{position:relative;flex:1;min-height:0}
+#gl{position:absolute;inset:0;width:100%;height:100%}
+.slide{position:absolute;left:52%;right:5%;top:50%;transform:translateY(calc(-50% + 50px));opacity:0;visibility:hidden;transition:.55s}
+.slide.on{transform:translateY(-50%);opacity:1;visibility:visible}
+.slide h2{font-size:clamp(26px,4.2vw,48px);font-weight:800;line-height:1.1;margin:0}
+.slide p{margin:10px 0;color:#d6d0ea;font-size:14px;max-width:38ch}
+.cta{display:inline-block;margin-top:6px;padding:11px 24px;border-radius:12px;font-weight:800;font-size:14px;color:#1d0d45;background:linear-gradient(100deg,#8b6cf7,#f1eaff)}
+.dots{position:absolute;bottom:10px;left:0;right:0;display:flex;gap:8px;justify-content:center}
+.dots i{width:8px;height:8px;border-radius:9px;background:#fff;transition:.3s}.dots i.on{width:22px;background:#9b7bff}
+.foot{font-size:10px;text-align:center;color:#a9a3bd;padding:4px 10px 8px;position:relative}
+@media(max-width:700px){.slide{left:6%;right:6%;top:auto;bottom:30px;text-align:center;transform:translateY(40px)}.slide.on{transform:none}.slide p{margin:8px auto}}
+</style>
+<style>
+.slide{left:50%;right:4%;padding:26px;border-radius:24px;background:linear-gradient(145deg,#ffffff24,#ffffff0a);backdrop-filter:blur(14px) saturate(160%);-webkit-backdrop-filter:blur(14px) saturate(160%);border:1px solid #ffffff40;box-shadow:inset 0 1px 0 #ffffff55,0 20px 40px -20px #7452f2}
+@media(max-width:700px){.slide{left:4%;right:4%;padding:16px}}
+.tabs button{background:#ffffff22;border:1px solid #ffffff55;backdrop-filter:blur(10px)}
+#modal-vip,#modal-gratis,#legal-modal{background:#12063099!important}
+.glass-modal{color:#fff;background:linear-gradient(155deg,#7452f240,#0b0618e6)!important;border:1px solid #ffffff45!important;backdrop-filter:blur(24px) saturate(170%);-webkit-backdrop-filter:blur(24px) saturate(170%);box-shadow:inset 0 1px 0 #ffffff55,0 30px 70px -15px #4c1d95!important}
+.glass-modal :is(h3,h4,label,p,span,strong,em,div[class*="text-slate"]){color:#ece8ff!important}
+.glass-modal .text-amber-400{color:#c9b8ff!important}
+.glass-modal #vip-error{color:#fda4af!important;background:#f43f5e22!important}
+.glass-modal :is(input:not([type=checkbox]),label.flex,.bg-amber-50\/80,.token-vault){background:#ffffff14!important;border:1px solid #ffffff33!important;color:#fff!important;box-shadow:none!important}
+.glass-modal input::placeholder{color:#a79fc4}
+.glass-modal :is([aria-label=Tutup],.bg-slate-100){background:#ffffff1f!important;color:#fff!important}
+.glass-modal .icon-3d{background:linear-gradient(145deg,#c4b5fd,#7452f2 55%,#3b1d8f)!important}
+.glass-modal :is(#btn-cek-vip,#submit-btn,#copy-btn,a[href]){background:linear-gradient(100deg,#8b6cf7,#f1eaff)!important;color:#1d0d45!important}
+.glass-modal :is(#submit-btn,#copy-btn,a[href],#btn-cek-vip) *{color:#1d0d45!important}
+.glass-modal :is(.underline){color:#c9b8ff!important;background:none}
+</style>
+<style>.glass-modal span[class*="bg-amber-200"]{background:#fff!important;color:#3b1d8f!important;font-size:15px!important;padding:6px 12px!important}</style>
+<style>.glass-modal button[onclick="pindahKeLangganan()"]{display:block;width:100%;padding:11px 14px;border-radius:12px;background:#ffffff1f!important;border:1.5px solid #c4b5fd!important;color:#fff!important;font-size:13px;font-weight:800;text-decoration:none}
+.glass-modal button[onclick="resetForm()"]{color:#d6d0ea!important;font-size:12px}
+.glass-modal div:has(>button[onclick="resetForm()"]){flex-direction:column;gap:10px}</style>
+<style>.brand a{display:inline-flex;align-items:center;gap:6px;background:#fff;color:#24124f}</style>
+</head>
+<body class="text-slate-800 antialiased selection:bg-blue-600 selection:text-white min-h-screen flex flex-col relative overflow-x-hidden">
+
+  <div class="wrap"><main class="stage" id="stage">
+<nav class="nav"><div class="brand"><span>SiapCPNS 2026 <small>by Pak Fahri</small></span><a href="https://wa.me/6282299687779" target="_blank" rel="noopener noreferrer"><svg width="15" height="15" viewBox="0 0 24 24" fill="#25D366" aria-hidden="true"><path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.15 1.6 5.95L0 24l6.33-1.66a11.86 11.86 0 0 0 5.73 1.46h.01c6.56 0 11.9-5.34 11.9-11.9 0-3.18-1.24-6.17-3.45-8.42ZM12.07 21.8h-.01a9.86 9.86 0 0 1-5.03-1.38l-.36-.21-3.76.99 1-3.66-.24-.38a9.87 9.87 0 0 1-1.51-5.26c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.13 1.03 7 2.9a9.83 9.83 0 0 1 2.9 7c0 5.45-4.44 9.89-9.89 9.89Zm5.43-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.48-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48 0 1.47 1.07 2.89 1.22 3.09.15.2 2.1 3.21 5.09 4.5.71.31 1.27.49 1.7.63.71.23 1.36.2 1.88.12.57-.09 1.76-.72 2.01-1.42.25-.7.25-1.29.17-1.42-.07-.12-.27-.2-.57-.35Z"/></svg>Admin</a></div><div class="tabs"><button type="button" onclick="ke(0)">Try Out</button><button type="button" onclick="ke(1)">Materi</button><button type="button" onclick="ke(2)">Langganan</button><button type="button" onclick="ke(3)">Token Gratis</button></div></nav>
+<div class="body"><canvas id="gl" aria-hidden="true"></canvas><article class="slide"><h2>Masuk laman try out</h2><p>Ujian CAT 110 soal, 100 menit, skor, pembahasan dan radar kemampuan.</p><p>Passing grade: TWK 65, TIU 80, TKP 166.</p><a class="cta" href="https://pakfahri.my.id/siapcpns" target="_blank" rel="noopener noreferrer">Buka website try out</a></article><article class="slide"><h2>Materi dan soal siap cetak</h2><p>Katalog modul belajar dan latihan PDF TWK, TIU, TKP.</p><a class="cta" href="https://lynk.id/pakfahri" target="_blank" rel="noopener noreferrer">Lihat katalog modul</a></article><article class="slide"><h2>Buka kode langganan</h2><p>Rekap token mingguan hingga 15 paket soal.</p><div class="flex gap-2 max-sm:justify-center mb-1"><span id="badge-vip-card" class="hidden sm:inline-flex text-xs">Member • Rp25rb</span><span id="badge-vip-mobile" class="hidden text-xs font-bold text-emerald-400">Aktif</span></div><button class="cta" type="button" onclick="bukaModal('modal-vip')"><span id="cta-vip-card">Masukkan Kode VIP</span></button></article><article class="slide"><h2>Klaim token gratis</h2><p>Ambil 1 paket uji coba.</p><div class="flex gap-2 max-sm:justify-center mb-1"><span id="badge-gratis-card" class="hidden sm:inline-flex text-xs">Gratis 1 Paket</span><span id="badge-gratis-mobile" class="hidden text-xs font-bold text-emerald-400">Aktif</span></div><button class="cta" type="button" onclick="bukaModal('modal-gratis')"><span id="cta-gratis-card">Ambil Token Uji Coba</span></button></article><div class="dots"><i></i><i></i><i></i><i></i></div></div>
+<footer class="foot">Platform latihan mandiri, bukan situs resmi pemerintah, tidak berafiliasi dengan BKN maupun KemenPANRB. © 2026 Pak Fahri.
+<button onclick="bukaModalLegal('privasi')" class="underline">Privasi</button> <button onclick="bukaModalLegal('syarat')" class="underline">Syarat</button></footer>
+</main></div>
+<!-- =========================================================================
+       MODAL 1: BUKA KODE LANGGANAN (VIP + LINK DAFTAR RP25.000)
+       ========================================================================= -->
+  <div id="modal-vip" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-md p-4" onclick="tutupModalBackdrop(event, 'modal-vip')">
+    <div class="glass-modal rounded-3xl max-w-md w-full p-5 sm:p-6 max-h-[88vh] overflow-y-auto">
+      <div class="flex items-center justify-between gap-3 pb-3.5 border-b border-slate-200/70">
+        <div class="flex items-center gap-2.5">
+          <div class="icon-3d icon-3d-amber w-9 h-9 text-white rounded-xl">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+              <path d="M3 17l1.5-9 4.5 4 3-6 3 6 4.5-4L21 17H3z"></path>
+              <path d="M4 20h16"></path>
+            </svg>
+          </div>
+          <div>
+            <h3 class="text-base font-extrabold text-slate-900 leading-tight">Kode Langganan</h3>
+            <p class="text-[11px] text-slate-500">Akses rekap seluruh token mingguan</p>
+          </div>
+        </div>
+        <button type="button" onclick="tutupModal('modal-vip')" class="w-8 h-8 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 font-bold flex items-center justify-center transition" aria-label="Tutup">
+          ✕
+        </button>
+      </div>
+
+      <div class="mt-4 space-y-4">
+        <!-- Input Cek Kode VIP -->
+        <div>
+          <label for="input-kode-vip" class="block text-xs font-bold text-slate-700 mb-1.5">
+            Masukkan Kode Member Anda
+          </label>
+          <div class="flex gap-2">
+            <input
+              type="text"
+              id="input-kode-vip"
+              placeholder="Contoh: VIP-9482-FAHRI"
+              class="flex-1 min-w-0 px-3.5 py-2.5 text-sm bg-white border border-slate-200 rounded-xl text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-amber-400 focus:border-amber-400 uppercase shadow-sm"
+            />
+            <button
+              type="button"
+              onclick="cekKodeLangganan()"
+              id="btn-cek-vip"
+              class="bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs sm:text-sm px-4 py-2.5 rounded-xl shadow-md transition shrink-0"
+            >
+              Buka
+            </button>
+          </div>
+
+          <p id="vip-error" class="hidden text-xs text-rose-700 bg-rose-50 border border-rose-200 rounded-xl px-3 py-2 mt-2.5">
+            Kode tidak ditemukan atau sudah tidak aktif. Cek kembali penulisan atau hubungi WA Admin.
+          </p>
+        </div>
+
+        <!-- Hasil Rekapan Token (Muncul Jika Aktif) -->
+        <div id="vip-result" class="hidden token-vault rounded-2xl p-4 text-white space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold text-emerald-400">✓ Langganan Aktif</span>
+            <button type="button" onclick="keluarVip()" class="text-[11px] text-slate-400 hover:text-white underline">
+              Ganti Kode
+            </button>
+          </div>
+
+          <div id="vip-token-list" class="space-y-2 max-h-56 overflow-y-auto pr-1">
+            <!-- Diisi otomatis dari rekap-master-883910.txt -->
+          </div>
+
+          <a
+            href="https://pakfahri.my.id/siapcpns"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="block w-full text-center bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-xs py-3 px-4 rounded-xl transition"
+          >
+            Masuk ke Website Try Out →
+          </a>
+        </div>
+
+        <!-- Kotak Daftar Langganan Baru -->
+        <div class="bg-amber-50/80 border border-amber-200/80 rounded-2xl p-3.5 space-y-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <div class="text-xs font-extrabold text-slate-900">Belum Punya Kode Langganan?</div>
+              <div class="text-[11px] text-slate-600">1 paket soal baru tiap minggu + rekap semua token.</div>
+            </div>
+            <span class="text-xs font-extrabold text-amber-800 bg-amber-200/70 px-2.5 py-1 rounded-lg shrink-0">
+              Rp25.000
+            </span>
+          </div>
+          <a
+            href="https://lynk.id/pakfahri/vlqgzjlw304r"
+            target="_blank"
+            rel="noopener noreferrer nofollow"
+            class="block w-full text-center bg-gradient-to-r from-amber-400 to-amber-500 hover:from-amber-300 hover:to-amber-400 text-slate-950 font-extrabold text-xs py-2.5 px-4 rounded-xl shadow-sm transition"
+          >
+            Daftar Langganan via Lynk.id →
+          </a>
+        </div>
+      </div>
+    </div>
   </div>
 
-  <!-- Navbar Minimalis -->
-  <nav class="bg-blue-950/95 backdrop-blur-md border-b border-white/10 text-white">
-    <div class="max-w-3xl mx-auto px-4 h-14 flex items-center justify-between">
-      <a href="#" class="font-extrabold text-base sm:text-lg tracking-tight shrink-0">
-        Siap<span class="text-amber-400">CPNS</span>
-      </a>
-      <div class="flex items-center gap-3 sm:gap-4 text-xs sm:text-sm font-medium text-blue-200">
-        <a href="#katalog-shop" class="hover:text-white transition">Soal Siap Cetak</a>
-        <a href="#paket-langganan" class="hover:text-amber-300 text-amber-400 font-semibold transition">Langganan</a>
-        <a href="#faq" class="hover:text-white transition hidden sm:inline">FAQ</a>
-        <a href="#form-klaim" class="bg-white/10 hover:bg-white/20 text-white px-3 py-1.5 rounded-lg font-semibold transition">
-          Klaim Token
-        </a>
-      </div>
-    </div>
-  </nav>
-
-  <!-- Hero Section -->
-  <header class="bg-gradient-to-b from-blue-950 via-blue-900 to-slate-900 text-white pt-10 pb-16 px-4">
-    <div class="max-w-2xl mx-auto text-center">
-      <div class="inline-flex items-center gap-2 bg-blue-500/20 border border-blue-400/30 text-blue-200 text-xs font-semibold px-3.5 py-1 rounded-full mb-5">
-        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-        <span>SIMULASI CAT MANDIRI • KISI-KISI SKD 2026</span>
-      </div>
-      <h1 class="text-2xl sm:text-4xl md:text-5xl font-extrabold tracking-tight leading-tight mb-4">
-        Latihan Terstruktur Hadapi <span class="text-amber-400">SKD CPNS 2026</span>
-      </h1>
-      <p class="text-blue-100/90 text-sm sm:text-base leading-relaxed max-w-xl mx-auto mb-8">
-        Sarana latihan soal penalaran lengkap dengan penghitung waktu mundur, evaluasi ambang batas (Passing Grade) otomatis, dan kunci pembahasan. <strong class="text-white">Tersedia 1 Paket Uji Coba Gratis.</strong>
-      </p>
-      <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
-        <a href="#form-klaim" class="inline-flex items-center justify-center w-full sm:w-auto bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold text-sm sm:text-base px-7 py-3.5 rounded-xl shadow-lg shadow-amber-500/20 transition transform active:scale-95">
-          Ambil Token Uji Coba ↓
-        </a>
-        <a href="https://pakfahri.my.id/siapcpns" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center w-full sm:w-auto bg-white/10 hover:bg-white/15 border border-white/15 text-white font-semibold text-sm px-6 py-3.5 rounded-xl transition">
-          Sudah Punya Token? Masuk →
-        </a>
-      </div>
-    </div>
-  </header>
-
-  <!-- Main Content -->
-  <main class="max-w-xl mx-auto px-4 -mt-8 pb-16 space-y-8">
-
-    <!-- Kartu Spesifikasi Ujian & Passing Grade -->
-    <section class="bg-white rounded-2xl p-5 sm:p-6 shadow-md border border-slate-100">
-      <h2 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-4 text-center">
-        Format Simulasi &amp; Ambang Batas (Passing Grade)
-      </h2>
-      <div class="grid grid-cols-3 divide-x divide-slate-100 text-center">
-        <div class="px-2">
-          <div class="text-2xl sm:text-3xl font-extrabold text-blue-900">110</div>
-          <div class="text-xs text-slate-500 font-medium mt-0.5">Total Soal</div>
-        </div>
-        <div class="px-2">
-          <div class="text-2xl sm:text-3xl font-extrabold text-blue-900">100</div>
-          <div class="text-xs text-slate-500 font-medium mt-0.5">Menit Waktu</div>
-        </div>
-        <div class="px-2">
-          <div class="text-xl sm:text-2xl font-extrabold text-emerald-600 pt-1">1 PAKET</div>
-          <div class="text-xs text-slate-500 font-medium mt-0.5">Uji Coba Gratis</div>
-        </div>
-      </div>
-
-      <!-- Rincian Subtes -->
-      <div class="mt-5 pt-4 border-t border-slate-100 grid grid-cols-3 gap-2 text-center text-xs">
-        <div class="bg-slate-50 border border-slate-200/60 p-2.5 rounded-xl">
-          <div class="font-extrabold text-slate-800">TWK</div>
-          <div class="text-slate-500 mt-0.5">30 Soal</div>
-          <div class="text-[11px] font-semibold text-blue-700 mt-1">PG: 65</div>
-        </div>
-        <div class="bg-slate-50 border border-slate-200/60 p-2.5 rounded-xl">
-          <div class="font-extrabold text-slate-800">TIU</div>
-          <div class="text-slate-500 mt-0.5">35 Soal</div>
-          <div class="text-[11px] font-semibold text-blue-700 mt-1">PG: 80</div>
-        </div>
-        <div class="bg-slate-50 border border-slate-200/60 p-2.5 rounded-xl">
-          <div class="font-extrabold text-slate-800">TKP</div>
-          <div class="text-slate-500 mt-0.5">45 Soal</div>
-          <div class="text-[11px] font-semibold text-blue-700 mt-1">PG: 166</div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Disclaimer Independensi -->
-    <div class="bg-blue-50/80 border border-blue-200/70 rounded-xl px-4 py-3 text-[11px] sm:text-xs text-slate-600 leading-relaxed flex items-start gap-2.5">
-      <span class="text-blue-700 font-bold text-sm leading-none mt-0.5">ⓘ</span>
-      <p>
-        <strong>Keterangan:</strong> SiapCPNS by Pak Fahri adalah platform bimbingan belajar dan simulasi ujian mandiri. Situs ini <strong>bukan situs resmi pemerintah</strong> dan tidak berafiliasi dengan BKN, KemenPANRB, maupun instansi pemerintah mana pun.
-      </p>
-    </div>
-
-    <!-- Keunggulan Singkat -->
-    <section id="keunggulan" class="space-y-3 scroll-mt-16">
-      <h2 class="text-sm font-bold text-slate-800 px-1">Fitur Utama Simulasi</h2>
-      <div class="grid grid-cols-1 gap-3">
-        <div class="bg-white p-4 rounded-xl border border-slate-100 shadow-sm flex items-start gap-3.5">
-          <div class="bg-blue-50 text-blue-700 font-bold w-9 h-9 rounded-lg flex items-center justify-center shrink-0">1</div>
+  <!-- =========================================================================
+       MODAL 2: KLAIM TOKEN GRATIS (GOOGLE FORMS + token.txt)
+       ========================================================================= -->
+  <div id="modal-gratis" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-md p-4" onclick="tutupModalBackdrop(event, 'modal-gratis')">
+    <div class="glass-modal rounded-3xl max-w-md w-full p-5 sm:p-6 max-h-[88vh] overflow-y-auto">
+      <div class="flex items-center justify-between gap-3 pb-3.5 border-b border-slate-200/70">
+        <div class="flex items-center gap-2.5">
+          <div class="icon-3d icon-3d-violet w-9 h-9 text-white rounded-xl">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 9a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v2a2 2 0 0 0 0 4v2a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-2a2 2 0 0 0 0-4V9z"></path>
+            </svg>
+          </div>
           <div>
-            <h3 class="font-bold text-sm text-slate-900">Soal Penalaran &amp; Kesulitan Bertingkat</h3>
-            <p class="text-xs text-slate-500 mt-0.5 leading-relaxed">Dirancang mengacu pada kisi-kisi terbaru agar terbiasa dengan pola soal penalaran analitis maupun studi kasus TKP.</p>
+            <h3 class="text-base font-extrabold text-slate-900 leading-tight">Klaim Token Gratis</h3>
+            <p class="text-[11px] text-slate-500">1 paket soal uji coba simulasi CAT</p>
           </div>
         </div>
-        <div class="bg-white p-4 rounded-xl border border-slate-100 shadow-sm flex items-start gap-3.5">
-          <div class="bg-blue-50 text-blue-700 font-bold w-9 h-9 rounded-lg flex items-center justify-center shrink-0">2</div>
-          <div>
-            <h3 class="font-bold text-sm text-slate-900">Skor &amp; Evaluasi Instan</h3>
-            <p class="text-xs text-slate-500 mt-0.5 leading-relaxed">Langsung tahu rincian skor TWK, TIU, TKP serta status pemenuhan ambang batas begitu waktu ujian berakhir.</p>
-          </div>
-        </div>
-        <div class="bg-white p-4 rounded-xl border border-slate-100 shadow-sm flex items-start gap-3.5">
-          <div class="bg-blue-50 text-blue-700 font-bold w-9 h-9 rounded-lg flex items-center justify-center shrink-0">3</div>
-          <div>
-            <h3 class="font-bold text-sm text-slate-900">Kunci Jawaban &amp; Pembahasan</h3>
-            <p class="text-xs text-slate-500 mt-0.5 leading-relaxed">Dilengkapi pembahasan sistematis untuk mengevaluasi letak kesalahan dan melatih manajemen waktu pengerjaan.</p>
-          </div>
-        </div>
+        <button type="button" onclick="tutupModal('modal-gratis')" class="w-8 h-8 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 font-bold flex items-center justify-center transition" aria-label="Tutup">
+          ✕
+        </button>
       </div>
-    </section>
 
-    <!-- KARTU FORMULIR KLAIM TOKEN GRATIS -->
-    <section id="form-klaim" class="bg-white rounded-2xl p-6 shadow-xl border-2 border-blue-900/10 scroll-mt-14">
-
-      <!-- Tampilan Form Awal -->
-      <div id="form-container">
-        <div class="mb-5">
-          <span class="text-xs font-bold text-blue-700 bg-blue-50 px-2.5 py-1 rounded-md">JALUR UJI COBA GRATIS</span>
-          <h2 class="text-xl font-extrabold text-slate-900 mt-2">Formulir Klaim Token (1 Paket Soal)</h2>
-          <p class="text-xs text-slate-500 mt-1">Isi data singkat di bawah untuk menampilkan kode token masuk ujian periode ini sesuai kapasitas server.</p>
-        </div>
-
+      <!-- Tampilan Form Klaim -->
+      <div id="form-container" class="mt-4">
         <iframe name="hidden_iframe" id="hidden_iframe" style="display:none;"></iframe>
 
         <form
@@ -158,24 +383,22 @@
           action="https://docs.google.com/forms/d/e/1FAIpQLSchCgoFYYKTJPoaHxqDV1OqDzL4l9jMsaVPkK3gGhOje6gh5Q/formResponse"
           method="POST"
           target="hidden_iframe"
-          class="space-y-4"
+          class="space-y-3.5"
         >
-          <!-- Input 1: Nama Lengkap -->
           <div>
-            <label for="nama" class="block text-xs font-bold text-slate-700 mb-1.5">Nama Lengkap</label>
+            <label for="nama" class="block text-xs font-bold text-slate-700 mb-1">Nama Lengkap</label>
             <input
               type="text"
               id="nama"
               name="entry.206431608"
               required
               placeholder="Contoh: Budi Santoso"
-              class="w-full px-3.5 py-2.5 text-sm bg-slate-50 border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-600 focus:bg-white transition"
+              class="w-full px-3.5 py-2.5 text-sm bg-white border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-violet-500 transition shadow-sm"
             />
           </div>
 
-          <!-- Input 2: Username Instagram -->
           <div>
-            <label for="ig" class="block text-xs font-bold text-slate-700 mb-1.5">Username Instagram</label>
+            <label for="ig" class="block text-xs font-bold text-slate-700 mb-1">Username Instagram</label>
             <div class="relative">
               <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-400 text-sm font-semibold">@</span>
               <input
@@ -184,71 +407,61 @@
                 name="entry.866224951"
                 required
                 placeholder="username_ig_kamu"
-                class="w-full pl-8 pr-3.5 py-2.5 text-sm bg-slate-50 border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-600 focus:bg-white transition"
+                class="w-full pl-8 pr-3.5 py-2.5 text-sm bg-white border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-violet-500 transition shadow-sm"
               />
             </div>
           </div>
 
-          <!-- Input 3: Instansi yang Dituju -->
           <div>
-            <label for="instansi" class="block text-xs font-bold text-slate-700 mb-1.5">Instansi yang Dituju</label>
+            <label for="instansi" class="block text-xs font-bold text-slate-700 mb-1">Instansi yang Dituju</label>
             <input
               type="text"
               id="instansi"
               name="entry.355179076"
               required
               placeholder="Contoh: Kemenkumham / Kejaksaan / Pemprov"
-              class="w-full px-3.5 py-2.5 text-sm bg-slate-50 border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-600 focus:bg-white transition"
+              class="w-full px-3.5 py-2.5 text-sm bg-white border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-violet-500 transition shadow-sm"
             />
           </div>
 
-          <!-- Checkbox Persetujuan Privasi -->
-          <div class="pt-1">
-            <label class="flex items-start gap-2.5 cursor-pointer bg-slate-50 border border-slate-200 p-3 rounded-xl">
-              <input
-                type="checkbox"
-                required
-                class="mt-0.5 w-4 h-4 text-blue-600 rounded border-slate-300 focus:ring-blue-500 shrink-0"
-              />
-              <span class="text-xs text-slate-600 leading-snug">
-                Saya menyetujui
-                <button type="button" onclick="bukaModalLegal('privasi')" class="text-blue-700 font-semibold underline hover:text-blue-800">Kebijakan Privasi</button>
-                bahwa data di atas hanya digunakan untuk pencatatan peserta dan pemberian akses token try out.
-              </span>
-            </label>
-          </div>
+          <label class="flex items-start gap-2.5 cursor-pointer bg-slate-50 border border-slate-200/80 p-3 rounded-xl">
+            <input
+              type="checkbox"
+              required
+              class="mt-0.5 w-4 h-4 text-violet-600 rounded border-slate-300 focus:ring-violet-500 shrink-0"
+            />
+            <span class="text-[11px] text-slate-600 leading-snug">
+              Saya menyetujui
+              <button type="button" onclick="bukaModalLegal('privasi')" class="text-blue-700 font-semibold underline hover:text-blue-800">Kebijakan Privasi</button>
+              bahwa data digunakan untuk pencatatan peserta &amp; pemberian akses token.
+            </span>
+          </label>
 
-          <!-- Tombol Submit -->
           <button
             type="submit"
             id="submit-btn"
-            class="w-full bg-blue-700 hover:bg-blue-800 text-white font-bold text-sm py-3.5 px-5 rounded-xl shadow-lg shadow-blue-700/25 transition transform active:scale-95 flex items-center justify-center gap-2"
+            class="w-full bg-gradient-to-r from-violet-600 to-indigo-600 hover:from-violet-700 hover:to-indigo-700 text-white font-bold text-sm py-3 px-5 rounded-xl shadow-lg shadow-violet-600/25 transition active:scale-[0.98] flex items-center justify-center gap-2"
           >
             <span>Tampilkan Token Uji Coba</span>
             <span>→</span>
           </button>
-
-          <!-- Jalur Pintas ke Langganan -->
-          <p class="text-center text-[11px] text-slate-500 pt-1">
-            Ingin berlatih rutin dengan <strong>1 paket soal baru setiap minggu</strong>?
-            <a href="#paket-langganan" class="text-blue-700 font-bold hover:underline">Lihat Paket Langganan ↓</a>
-          </p>
         </form>
       </div>
 
-      <!-- Tampilan Sukses / Tiket Token (Muncul Setelah Submit) -->
-      <div id="success-container" class="hidden text-center py-2">
-        <div class="w-12 h-12 bg-emerald-100 text-emerald-600 rounded-full flex items-center justify-center mx-auto mb-3 text-xl font-bold">
-          ✓
+      <!-- Tampilan Sukses Token Gratis -->
+      <div id="success-container" class="hidden text-center mt-4 space-y-4">
+        <div>
+          <div class="w-11 h-11 bg-emerald-100 text-emerald-600 rounded-2xl flex items-center justify-center mx-auto mb-2 text-lg font-extrabold">
+            ✓
+          </div>
+          <h4 class="text-base font-extrabold text-slate-900">Token Siap Digunakan!</h4>
+          <p class="text-xs text-slate-500 mt-0.5">
+            Halo <span id="peserta-nama" class="font-bold text-slate-800">Peserta</span>, salin kode di bawah untuk masuk ujian.
+          </p>
         </div>
-        <h3 class="text-lg font-extrabold text-slate-900">Pendaftaran Berhasil!</h3>
-        <p class="text-xs text-slate-500 mt-1 mb-5">
-          Halo <span id="peserta-nama" class="font-bold text-slate-700">Peserta</span>, gunakan kode token di bawah ini untuk mengerjakan <strong>1 paket soal</strong> simulasi CAT.
-        </p>
 
-        <!-- Kotak Token dari token.txt -->
-        <div class="bg-slate-900 text-white rounded-xl p-4 mb-4 relative border border-slate-700">
-          <div class="text-[11px] uppercase tracking-widest text-slate-400 font-semibold mb-1">KODE TOKEN UJIAN</div>
+        <div class="token-vault text-white rounded-2xl p-4 border border-slate-700/80">
+          <div class="text-[10px] uppercase tracking-widest text-slate-400 font-semibold mb-1">KODE TOKEN UJIAN</div>
           <div id="token-display" class="text-2xl font-mono font-extrabold tracking-wider text-amber-400 select-all">
             Memuat...
           </div>
@@ -257,340 +470,66 @@
               type="button"
               onclick="salinToken()"
               id="copy-btn"
-              class="flex-1 bg-white/10 hover:bg-white/20 text-white text-xs font-semibold py-2 px-3 rounded-lg transition"
+              class="flex-1 bg-white/10 hover:bg-white/20 text-white text-xs font-semibold py-2 px-3 rounded-xl transition"
             >
-              📋 Salin Kode Token
+              Salin Kode Token
             </button>
             <button
               type="button"
               onclick="ambilToken()"
-              title="Muat ulang token jika gagal tampil"
-              class="bg-white/10 hover:bg-white/20 text-white text-xs font-semibold py-2 px-3 rounded-lg transition"
+              title="Muat ulang token"
+              class="bg-white/10 hover:bg-white/20 text-white text-xs font-semibold py-2 px-3 rounded-xl transition"
             >
               ↻
             </button>
           </div>
         </div>
 
-        <!-- Link Web Try Out Anda -->
         <a
           href="https://pakfahri.my.id/siapcpns"
           target="_blank"
           rel="noopener noreferrer"
-          class="block w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm py-3.5 px-5 rounded-xl shadow-md transition"
+          class="block w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm py-3 px-5 rounded-xl shadow-md shadow-emerald-600/20 transition"
         >
           Masuk ke Website Try Out →
         </a>
 
-        <!-- Info Paket Langganan -->
-        <div class="mt-4 bg-blue-50 border border-blue-200/80 rounded-xl p-3 text-left">
-          <p class="text-[11px] text-slate-700 leading-relaxed">
-            💡 <strong>Catatan:</strong> Token uji coba ini berlaku untuk <strong>1 paket soal</strong> per periode. Untuk akses rutin 1 paket soal baru setiap minggu (Rp25.000), silakan cek
-            <a href="#paket-langganan" class="text-blue-700 font-bold hover:underline">Paket Langganan Mingguan ↓</a>
-          </p>
-        </div>
-
-        <button
-          type="button"
-          onclick="resetForm()"
-          class="mt-4 text-[11px] text-slate-400 hover:text-slate-600 underline"
-        >
-          Daftarkan peserta lain
-        </button>
-      </div>
-
-    </section>
-
-    <!-- SECTION FITUR SHOP (2 KARTU LANGSUNG KE LYNK.ID) -->
-    <section id="katalog-shop" class="space-y-4 scroll-mt-16">
-      <div class="flex items-end justify-between px-1">
-        <div>
-          <span class="text-[11px] font-bold uppercase tracking-wider text-blue-700">Katalog Belajar</span>
-          <h2 class="text-lg sm:text-xl font-extrabold text-slate-900 mt-0.5">Soal &amp; Materi Latihan</h2>
-        </div>
-        <span class="text-[11px] text-slate-400 font-medium">via Lynk.id</span>
-      </div>
-
-      <!-- 2 Kartu Produk -->
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-
-        <!-- Kartu 1: Langganan TO -->
-        <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-sm hover:shadow-md hover:border-blue-300 transition flex flex-col justify-between gap-4">
-          <div>
-            <div class="flex items-center justify-between gap-2 mb-2.5">
-              <span class="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-amber-50 text-amber-800 border border-amber-200/80">Paket Try Out</span>
-              <span class="text-xs font-extrabold text-blue-900">Rp25.000</span>
-            </div>
-            <h3 class="font-extrabold text-sm sm:text-base text-slate-900 leading-snug">Langganan TO SKD CPNS 2026</h3>
-            <p class="text-xs text-slate-500 mt-1.5 leading-relaxed">
-              Akses rutin 1 paket soal baru (110 soal) setiap minggu lengkap dengan skor otomatis, pembahasan, dan rekapan seluruh token.
-            </p>
-          </div>
-          <a
-            href="https://lynk.id/pakfahri/vlqgzjlw304r"
-            target="_blank"
-            rel="noopener noreferrer nofollow"
-            class="block w-full text-center bg-blue-900 hover:bg-blue-800 text-white text-xs font-bold py-2.5 px-4 rounded-xl transition"
-          >
-            Lihat &amp; Akses →
-          </a>
-        </div>
-
-        <!-- Kartu 2: Materi & Soal Siap Cetak -->
-        <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-sm hover:shadow-md hover:border-blue-300 transition flex flex-col justify-between gap-4">
-          <div>
-            <div class="flex items-center justify-between gap-2 mb-2.5">
-              <span class="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-blue-50 text-blue-700 border border-blue-200/70">Modul &amp; PDF</span>
-              <span class="text-[11px] font-bold text-slate-500">Siap Cetak</span>
-            </div>
-            <h3 class="font-extrabold text-sm sm:text-base text-slate-900 leading-snug">Materi &amp; Soal Siap Cetak</h3>
-            <p class="text-xs text-slate-500 mt-1.5 leading-relaxed">
-              Kumpulan modul belajar dan latihan soal SKD (TWK, TIU, TKP) dalam format PDF siap cetak untuk latihan mandiri di rumah.
-            </p>
-          </div>
-          <a
-            href="https://lynk.id/pakfahri"
-            target="_blank"
-            rel="noopener noreferrer nofollow"
-            class="block w-full text-center bg-blue-900 hover:bg-blue-800 text-white text-xs font-bold py-2.5 px-4 rounded-xl transition"
-          >
-            Lihat &amp; Akses →
-          </a>
-        </div>
-
-      </div>
-
-      <p class="text-[11px] text-slate-400 text-center px-2 leading-relaxed">
-        Katalog lengkap dan transaksi diproses secara transparan melalui mitra resmi kami (Lynk.id).
-      </p>
-    </section>
-
-    <!-- SECTION PAKET LANGGANAN MINGGUAN & REKAPAN TOKEN -->
-    <section id="paket-langganan" class="bg-gradient-to-br from-blue-950 via-blue-900 to-slate-900 text-white rounded-2xl p-6 shadow-xl border border-blue-800 scroll-mt-14 space-y-5">
-
-      <!-- Header Penawaran + Harga Transparan -->
-      <div class="flex flex-wrap items-start justify-between gap-3">
-        <div class="flex-1 min-w-[200px]">
-          <span class="inline-block text-[11px] font-extrabold uppercase tracking-wider bg-amber-400 text-slate-950 px-2.5 py-1 rounded-md">
-            MEMBER LANGGANAN
-          </span>
-          <h2 class="text-xl font-extrabold mt-2 leading-snug">
-            Langganan Rutin: <span class="text-amber-400">1 Paket Soal tiap Minggu</span>
-          </h2>
-        </div>
-        <div class="bg-white/10 border border-white/15 rounded-xl px-3.5 py-2 text-right shrink-0">
-          <div class="text-[10px] uppercase tracking-wider text-blue-200 font-semibold">Biaya Akses</div>
-          <div class="text-lg sm:text-xl font-extrabold text-amber-400">Rp25.000</div>
-        </div>
-      </div>
-
-      <p class="text-xs text-blue-200 leading-relaxed -mt-2">
-        Dapatkan <strong>1 token (1 paket soal baru)</strong> secara rutin setiap minggu, lengkap dengan halaman rekapan token dari Minggu 1 hingga minggu terbaru.
-      </p>
-
-      <!-- Keuntungan Singkat -->
-      <ul class="space-y-2 text-xs text-blue-100 bg-white/5 border border-white/10 rounded-xl p-4">
-        <li class="flex items-start gap-2">
-          <span class="text-amber-400 font-bold">✓</span>
-          <span>Rutin dapat <strong>1 paket soal baru (110 soal)</strong> setiap minggu.</span>
-        </li>
-        <li class="flex items-start gap-2">
-          <span class="text-amber-400 font-bold">✓</span>
-          <span>Akses praktis dalam satu kode member tanpa perlu isi formulir berulang.</span>
-        </li>
-        <li class="flex items-start gap-2">
-          <span class="text-amber-400 font-bold">✓</span>
-          <span>Otomatis terhubung ke <strong>rekapan seluruh token</strong> dari Minggu 1 sampai terbaru.</span>
-        </li>
-        <li class="flex items-start gap-2">
-          <span class="text-amber-400 font-bold">✓</span>
-          <span>Target rilis minimal 15 paket soal sepanjang periode persiapan.</span>
-        </li>
-      </ul>
-
-      <!-- Tombol Beli Kode Langganan via Lynk.id -->
-      <div class="space-y-2">
-        <a
-          href="https://lynk.id/pakfahri/vlqgzjlw304r"
-          target="_blank"
-          rel="noopener noreferrer nofollow"
-          class="block w-full text-center bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold text-sm py-3.5 px-5 rounded-xl shadow-lg shadow-amber-500/20 transition transform active:scale-95"
-        >
-          Lanjut ke Pembayaran (Rp25.000) →
-        </a>
-        <p class="text-[11px] text-center text-blue-200/80">
-          Pembayaran diproses aman via mitra checkout Lynk.id. Kendala akses?
-          <a href="https://wa.me/6282299687779?text=Halo%20Pak%20Fahri%2C%20saya%20butuh%20bantuan%20terkait%20Langganan%20Try%20Out%20SiapCPNS." target="_blank" rel="noopener noreferrer" class="text-amber-300 underline hover:text-amber-200">Hubungi WhatsApp Admin</a>.
-        </p>
-      </div>
-
-      <!-- Kotak Cek Kode Langganan -->
-      <div class="pt-4 border-t border-white/15">
-        <label for="input-kode-vip" class="block text-xs font-bold text-blue-200 mb-2">
-          Sudah Punya Kode Langganan? Masukkan di Sini:
-        </label>
-        <div class="flex gap-2">
-          <input
-            type="text"
-            id="input-kode-vip"
-            placeholder="Contoh: VIP-9482-FAHRI"
-            class="flex-1 px-3.5 py-2.5 text-sm bg-white/10 border border-white/20 rounded-xl text-white placeholder-blue-300/50 focus:outline-none focus:ring-2 focus:ring-amber-400 uppercase"
-          />
+        <div class="flex items-center justify-between text-[11px] pt-1">
           <button
             type="button"
-            onclick="cekKodeLangganan()"
-            id="btn-cek-vip"
-            class="bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-xs sm:text-sm px-4 py-2.5 rounded-xl transition shrink-0"
+            onclick="pindahKeLangganan()"
+            class="text-blue-700 font-bold hover:underline"
           >
-            Buka Token
+            Mau rutin tiap minggu? Cek Langganan
+          </button>
+          <button
+            type="button"
+            onclick="resetForm()"
+            class="text-slate-400 hover:text-slate-600 underline"
+          >
+            Ganti peserta
           </button>
         </div>
-
-        <!-- Pesan Error jika kode tidak ditemukan atau status bukan AKTIF -->
-        <p id="vip-error" class="hidden text-xs text-rose-300 bg-rose-950/60 border border-rose-500/30 rounded-lg px-3 py-2 mt-2.5">
-          Kode langganan tidak ditemukan atau sudah tidak aktif. Pastikan penulisan sesuai atau hubungi admin via WhatsApp.
-        </p>
-
-        <!-- Hasil Rekapan Token (Muncul jika kode aktif) -->
-        <div id="vip-result" class="hidden mt-4 bg-slate-950/80 border border-emerald-500/40 rounded-xl p-4 space-y-3">
-          <div class="flex items-center justify-between">
-            <span class="text-xs font-bold text-emerald-400">✓ Kode Langganan Aktif</span>
-            <button type="button" onclick="keluarVip()" class="text-[11px] text-slate-400 hover:text-white underline">
-              Ganti Kode
-            </button>
-          </div>
-          <p class="text-[11px] text-slate-300">
-            Berikut rekapan seluruh token paket soal Anda dari Minggu 1 sampai terbaru:
-          </p>
-
-          <!-- Daftar Token dari rekap-master-883910.txt -->
-          <div id="vip-token-list" class="space-y-2 max-h-60 overflow-y-auto pr-1">
-            <!-- Diisi otomatis oleh JavaScript -->
-          </div>
-
-          <a
-            href="https://pakfahri.my.id/siapcpns"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="block w-full text-center bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs py-3 px-4 rounded-xl transition mt-2"
-          >
-            Masuk ke Website Try Out →
-          </a>
-        </div>
-      </div>
-
-    </section>
-
-    <!-- FAQ Section -->
-    <section id="faq" class="space-y-3 scroll-mt-16">
-      <h2 class="text-sm font-bold text-slate-800 px-1">Pertanyaan Umum (FAQ)</h2>
-
-      <details class="bg-white rounded-xl border border-slate-100 shadow-sm p-4 group">
-        <summary class="font-bold text-xs sm:text-sm text-slate-900 cursor-pointer flex justify-between items-center">
-          <span>Bagaimana cara menggunakan kode token?</span>
-          <span class="text-slate-400 group-open:rotate-180 transition-transform">▼</span>
-        </summary>
-        <p class="text-xs text-slate-500 mt-2.5 leading-relaxed">
-          Salin kode token yang muncul, lalu klik tombol <strong>"Masuk ke Website Try Out"</strong>. Masukkan kode token pada halaman login ujian untuk memulai simulasi 100 menit.
-        </p>
-      </details>
-
-      <details class="bg-white rounded-xl border border-slate-100 shadow-sm p-4 group">
-        <summary class="font-bold text-xs sm:text-sm text-slate-900 cursor-pointer flex justify-between items-center">
-          <span>Apa bedanya Token Uji Coba Gratis dan Paket Langganan?</span>
-          <span class="text-slate-400 group-open:rotate-180 transition-transform">▼</span>
-        </summary>
-        <p class="text-xs text-slate-500 mt-2.5 leading-relaxed">
-          Token uji coba gratis berlaku untuk <strong>1 paket soal</strong> sebagai sarana pengenalan sistem CAT. Sedangkan Paket Langganan (Rp25.000) memberi akses <strong>1 paket soal baru setiap minggu</strong> lengkap dengan rekapan token dari Minggu 1 hingga terbaru melalui satu kode member.
-        </p>
-      </details>
-
-      <details class="bg-white rounded-xl border border-slate-100 shadow-sm p-4 group">
-        <summary class="font-bold text-xs sm:text-sm text-slate-900 cursor-pointer flex justify-between items-center">
-          <span>Bagaimana cara mengakses Langganan TO atau Materi Siap Cetak?</span>
-          <span class="text-slate-400 group-open:rotate-180 transition-transform">▼</span>
-        </summary>
-        <p class="text-xs text-slate-500 mt-2.5 leading-relaxed">
-          Pilih kartu <strong>Langganan TO</strong> atau <strong>Materi &amp; Soal Siap Cetak</strong> pada bagian Shop, lalu klik tombol <strong>Lihat &amp; Akses</strong> untuk membuka katalog resmi kami di Lynk.id dan mengunduh atau menyelesaikan akses produk.
-        </p>
-      </details>
-
-      <details class="bg-white rounded-xl border border-slate-100 shadow-sm p-4 group">
-        <summary class="font-bold text-xs sm:text-sm text-slate-900 cursor-pointer flex justify-between items-center">
-          <span>Apakah Try Out ini bisa dikerjakan lewat HP?</span>
-          <span class="text-slate-400 group-open:rotate-180 transition-transform">▼</span>
-        </summary>
-        <p class="text-xs text-slate-500 mt-2.5 leading-relaxed">
-          Bisa. Sistem ujian responsif untuk layar smartphone maupun laptop. Namun, disarankan menggunakan laptop/PC agar pengalaman mengerjakan lebih nyaman dan menyerupai tampilan ujian CAT sesungguhnya.
-        </p>
-      </details>
-
-      <details class="bg-white rounded-xl border border-slate-100 shadow-sm p-4 group">
-        <summary class="font-bold text-xs sm:text-sm text-slate-900 cursor-pointer flex justify-between items-center">
-          <span>Apakah kunci pembahasan langsung keluar?</span>
-          <span class="text-slate-400 group-open:rotate-180 transition-transform">▼</span>
-        </summary>
-        <p class="text-xs text-slate-500 mt-2.5 leading-relaxed">
-          Ya, setelah Anda menekan tombol selesai ujian (atau waktu 100 menit berakhir), skor total beserta rincian pembahasan per nomor dapat langsung diakses.
-        </p>
-      </details>
-    </section>
-
-  </main>
-
-  <!-- Footer Transparan & Lengkap -->
-  <footer class="border-t border-slate-200 bg-white text-center text-xs text-slate-500 py-8 px-4">
-    <div class="max-w-xl mx-auto space-y-3">
-      <div class="font-extrabold text-slate-800 text-sm">SiapCPNS by Pak Fahri</div>
-
-      <p class="text-[11px] text-slate-500 leading-relaxed">
-        <strong>Disclaimer:</strong> Layanan simulasi try out dan modul belajar di <strong>pakfahri.my.id</strong> dikelola secara mandiri sebagai sarana latihan persiapan seleksi ASN. Situs ini <strong>bukan situs resmi pemerintah</strong> dan tidak berafiliasi dengan BKN, KemenPANRB, atau instansi pemerintah lainnya.
-      </p>
-
-      <div class="pt-1 text-xs text-slate-600 space-y-1">
-        <div>
-          <strong>Pengelola:</strong> Pak Fahri &bull; <strong>Lokasi:</strong> Provinsi Kepulauan Bangka Belitung
-        </div>
-        <div>
-          <strong>Bantuan &amp; Kontak:</strong>
-          <a href="https://wa.me/6282299687779" target="_blank" rel="noopener noreferrer" class="text-blue-700 font-semibold hover:underline">
-            WhatsApp Admin (0822-9968-7779)
-          </a>
-        </div>
-      </div>
-
-      <div class="pt-2 flex items-center justify-center gap-4 text-[11px] font-semibold text-slate-600">
-        <button type="button" onclick="bukaModalLegal('privasi')" class="hover:text-blue-700 underline">
-          Kebijakan Privasi
-        </button>
-        <span class="text-slate-300">&bull;</span>
-        <button type="button" onclick="bukaModalLegal('syarat')" class="hover:text-blue-700 underline">
-          Syarat &amp; Ketentuan
-        </button>
-      </div>
-
-      <div class="pt-2 border-t border-slate-100 text-[11px] text-slate-400">
-        &copy; 2026 SiapCPNS by Pak Fahri. Semua hak cipta dilindungi.
       </div>
     </div>
-  </footer>
+  </div>
 
-  <!-- MODAL LEGALITAS (KEBIJAKAN PRIVASI & SYARAT KETENTUAN) -->
-  <div id="legal-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/70 backdrop-blur-sm p-4" onclick="tutupModalLegalBackdrop(event)">
-    <div class="bg-white rounded-2xl max-w-lg w-full p-5 sm:p-6 shadow-2xl border border-slate-200 max-h-[85vh] overflow-y-auto">
-      <div class="flex items-center justify-between gap-3 pb-3 border-b border-slate-100">
-        <h3 id="lm-title" class="text-base sm:text-lg font-extrabold text-slate-900">Kebijakan Privasi</h3>
-        <button type="button" onclick="tutupModalLegal()" class="w-8 h-8 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-600 font-bold flex items-center justify-center shrink-0" aria-label="Tutup">
+  <!-- =========================================================================
+       MODAL 3: LEGALITAS (KEBIJAKAN PRIVASI & SYARAT KETENTUAN)
+       ========================================================================= -->
+  <div id="legal-modal" class="fixed inset-0 z-[60] hidden items-center justify-center bg-slate-950/60 backdrop-blur-sm p-4" onclick="tutupModalBackdrop(event, 'legal-modal')">
+    <div class="glass-modal rounded-3xl max-w-lg w-full p-5 sm:p-6 max-h-[85vh] overflow-y-auto">
+      <div class="flex items-center justify-between gap-3 pb-3 border-b border-slate-200/70">
+        <h3 id="lm-title" class="text-base font-extrabold text-slate-900">Kebijakan Privasi</h3>
+        <button type="button" onclick="tutupModal('legal-modal')" class="w-8 h-8 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 font-bold flex items-center justify-center shrink-0" aria-label="Tutup">
           ✕
         </button>
       </div>
 
-      <div id="lm-body" class="mt-4 space-y-3 text-xs text-slate-600 leading-relaxed">
-        <!-- Diisi otomatis oleh JavaScript -->
-      </div>
+      <div id="lm-body" class="mt-4 space-y-3 text-xs text-slate-600 leading-relaxed"></div>
 
-      <div class="mt-5 pt-3 border-t border-slate-100 flex justify-end">
-        <button type="button" onclick="tutupModalLegal()" class="bg-blue-900 hover:bg-blue-800 text-white text-xs font-bold px-4 py-2 rounded-lg transition">
+      <div class="mt-5 pt-3 border-t border-slate-200/70 flex justify-end">
+        <button type="button" onclick="tutupModal('legal-modal')" class="bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold px-4 py-2 rounded-xl transition">
           Saya Mengerti
         </button>
       </div>
@@ -599,7 +538,71 @@
 
   <script>
     // =========================================================================
-    // 1. MODAL KEBIJAKAN PRIVASI & SYARAT KETENTUAN
+    // 1. EFEK PENCAHAYAAN 3D SPECULAR MENGIKUTI KURSOR PADA KARTU GLASS
+    // =========================================================================
+    document.querySelectorAll('.glass-card').forEach((card) => {
+      card.addEventListener('pointermove', (e) => {
+        const rect = card.getBoundingClientRect();
+        card.style.setProperty('--mx', (e.clientX - rect.left) + 'px');
+        card.style.setProperty('--my', (e.clientY - rect.top) + 'px');
+      });
+    });
+
+    // =========================================================================
+    // 2. KONTROL MODAL UNIVERSAL
+    // =========================================================================
+    function bukaModal(id) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.classList.remove('hidden');
+      el.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+
+      if (id === 'modal-vip') {
+        const inputVip = document.getElementById('input-kode-vip');
+        if (inputVip && !inputVip.value) {
+          setTimeout(() => inputVip.focus(), 120);
+        }
+      }
+    }
+
+    function tutupModal(id) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.classList.add('hidden');
+      el.classList.remove('flex');
+
+      const adaModalTerbuka = ['modal-vip', 'modal-gratis', 'legal-modal'].some((m) => {
+        const node = document.getElementById(m);
+        return node && !node.classList.contains('hidden');
+      });
+      if (!adaModalTerbuka) {
+        document.body.style.overflow = '';
+      }
+    }
+
+    function tutupModalBackdrop(e, id) {
+      if (e.target.id === id) tutupModal(id);
+    }
+
+    function pindahKeLangganan() {
+      tutupModal('modal-gratis');
+      bukaModal('modal-vip');
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        if (!document.getElementById('legal-modal').classList.contains('hidden')) {
+          tutupModal('legal-modal');
+        } else {
+          tutupModal('modal-vip');
+          tutupModal('modal-gratis');
+        }
+      }
+    });
+
+    // =========================================================================
+    // 3. MODAL KEBIJAKAN PRIVASI & SYARAT KETENTUAN
     // =========================================================================
     const KONTEN_LEGAL = {
       privasi: {
@@ -639,31 +642,11 @@
       if (!data) return;
       document.getElementById('lm-title').textContent = data.judul;
       document.getElementById('lm-body').innerHTML = data.isi;
-      const modal = document.getElementById('legal-modal');
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
-      document.body.style.overflow = 'hidden';
+      bukaModal('legal-modal');
     }
-
-    function tutupModalLegal() {
-      const modal = document.getElementById('legal-modal');
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
-      document.body.style.overflow = '';
-    }
-
-    function tutupModalLegalBackdrop(e) {
-      if (e.target.id === 'legal-modal') tutupModalLegal();
-    }
-
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') {
-        tutupModalLegal();
-      }
-    });
 
     // =========================================================================
-    // 2. SISTEM FORMULIR KLAIM TOKEN GRATIS (GOOGLE FORMS + token.txt)
+    // 4. SISTEM FORMULIR KLAIM TOKEN GRATIS (GOOGLE FORMS + token.txt)
     // =========================================================================
     const form = document.getElementById('gform');
     const submitBtn = document.getElementById('submit-btn');
@@ -673,12 +656,28 @@
     const pesertaNama = document.getElementById('peserta-nama');
     const igInput = document.getElementById('ig');
 
-    // Hapus karakter '@' otomatis jika user mengetiknya di kolom Instagram
-    igInput.addEventListener('input', function() {
+    igInput.addEventListener('input', function () {
       this.value = this.value.replace(/^@+/, '');
     });
 
-    // Mengambil token gratis terbaru dari file token.txt (anti-cache)
+    function setStatusKartuGratis(aktif) {
+      const badgeDesktop = document.getElementById('badge-gratis-card');
+      const badgeMobile = document.getElementById('badge-gratis-mobile');
+      const ctaText = document.getElementById('cta-gratis-card');
+
+      if (aktif) {
+        badgeDesktop.textContent = '✓ Token Siap';
+        badgeDesktop.className = 'hidden sm:inline-flex text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-700 border border-emerald-500/25';
+        badgeMobile.classList.remove('hidden');
+        ctaText.textContent = 'Lihat Token Anda';
+      } else {
+        badgeDesktop.textContent = 'Gratis 1 Paket';
+        badgeDesktop.className = 'hidden sm:inline-flex text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-full bg-violet-500/10 text-violet-700 border border-violet-500/20';
+        badgeMobile.classList.add('hidden');
+        ctaText.textContent = 'Ambil Token Uji Coba';
+      }
+    }
+
     async function ambilToken() {
       tokenDisplay.textContent = 'Memuat...';
       try {
@@ -691,16 +690,15 @@
       }
     }
 
-    // Tampilkan layar tiket sukses gratis
     function tampilkanSukses(nama) {
       pesertaNama.textContent = nama || 'Peserta';
       ambilToken();
       formContainer.classList.add('hidden');
       successContainer.classList.remove('hidden');
+      setStatusKartuGratis(true);
     }
 
-    // Saat form gratis disubmit
-    form.addEventListener('submit', function() {
+    form.addEventListener('submit', function () {
       const namaVal = document.getElementById('nama').value.trim();
       submitBtn.disabled = true;
       submitBtn.innerHTML = 'Memproses Token...';
@@ -714,34 +712,58 @@
       }, 800);
     });
 
-    // Reset form gratis jika ingin mendaftarkan teman/peserta lain
     function resetForm() {
       localStorage.removeItem('siapcpns_claimed_name');
       form.reset();
       successContainer.classList.add('hidden');
       formContainer.classList.remove('hidden');
+      setStatusKartuGratis(false);
     }
 
-    // Fungsi tombol salin token gratis
     function salinToken() {
       const kode = tokenDisplay.textContent;
       if (kode === 'Memuat...' || kode === 'GAGAL MEMUAT') return;
 
       navigator.clipboard.writeText(kode).then(() => {
         const copyBtn = document.getElementById('copy-btn');
-        copyBtn.textContent = '✅ Token Berhasil Disalin!';
+        copyBtn.textContent = '✓ Token Disalin!';
         copyBtn.classList.add('bg-emerald-600');
         setTimeout(() => {
-          copyBtn.textContent = '📋 Salin Kode Token';
+          copyBtn.textContent = 'Salin Kode Token';
           copyBtn.classList.remove('bg-emerald-600');
         }, 2500);
       });
     }
 
     // =========================================================================
-    // 3. SISTEM LANGGANAN (VALIDASI vip/[KODE].txt + BACA rekap-master-883910.txt)
+    // 5. SISTEM LANGGANAN (VALIDASI vip/[KODE].txt + BACA rekap-master-883910.txt)
     // =========================================================================
     const FILE_REKAP_MASTER = 'rekap-master-883910.txt';
+
+    function setStatusKartuVip(aktif) {
+      const badgeDesktop = document.getElementById('badge-vip-card');
+      const badgeMobile = document.getElementById('badge-vip-mobile');
+      const ctaText = document.getElementById('cta-vip-card');
+
+      if (aktif) {
+        badgeDesktop.textContent = '✓ Member Aktif';
+        badgeDesktop.className = 'hidden sm:inline-flex text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-700 border border-emerald-500/25';
+        badgeMobile.classList.remove('hidden');
+        ctaText.textContent = 'Lihat Rekap Token';
+      } else {
+        badgeDesktop.textContent = 'Member • Rp25rb';
+        badgeDesktop.className = 'hidden sm:inline-flex text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-full bg-amber-500/15 text-amber-800 border border-amber-500/25';
+        badgeMobile.classList.add('hidden');
+        ctaText.textContent = 'Masukkan Kode VIP';
+      }
+    }
+
+    document.getElementById('input-kode-vip').addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        cekKodeLangganan();
+      }
+    });
 
     async function cekKodeLangganan(kodeTersimpan = null) {
       const inputEl = document.getElementById('input-kode-vip');
@@ -750,7 +772,6 @@
       const resultEl = document.getElementById('vip-result');
       const listEl = document.getElementById('vip-token-list');
 
-      // Bersihkan input dan sanitasi agar aman
       const rawKode = (kodeTersimpan || inputEl.value).trim().toUpperCase();
       const kodeAman = rawKode.replace(/[^A-Z0-9-_]/g, '');
 
@@ -758,38 +779,29 @@
 
       errorEl.classList.add('hidden');
       btnEl.disabled = true;
-      btnEl.textContent = 'Mengecek...';
+      btnEl.textContent = '...';
 
       try {
         const cacheBuster = '?v=' + new Date().getTime();
 
-        // 1. Cek validasi file vip/[KODE].txt dan pastikan isinya 'AKTIF'
         const resValidasi = await fetch(`vip/${kodeAman}.txt${cacheBuster}`);
-        if (!resValidasi.ok) {
-          throw new Error('Kode tidak ditemukan');
-        }
+        if (!resValidasi.ok) throw new Error('Kode tidak ditemukan');
 
         const statusMember = (await resValidasi.text()).trim().toUpperCase();
-        if (statusMember !== 'AKTIF') {
-          throw new Error('Kode tidak aktif');
-        }
+        if (statusMember !== 'AKTIF') throw new Error('Kode tidak aktif');
 
-        // 2. Jika valid & AKTIF, ambil daftar rekapan token dari rekap-master-883910.txt
         const resRekap = await fetch(`${FILE_REKAP_MASTER}${cacheBuster}`);
-        if (!resRekap.ok) {
-          throw new Error('Gagal memuat rekapan token');
-        }
+        if (!resRekap.ok) throw new Error('Gagal memuat rekapan token');
 
         const textToken = await resRekap.text();
 
-        // Simpan kode langganan di browser
         localStorage.setItem('siapcpns_vip_code', kodeAman);
         inputEl.value = kodeAman;
 
         const barisToken = textToken
           .split(/\r?\n/)
-          .map(b => b.trim())
-          .filter(b => b.length > 0);
+          .map((b) => b.trim())
+          .filter((b) => b.length > 0);
 
         listEl.innerHTML = '';
         if (barisToken.length === 0) {
@@ -805,7 +817,7 @@
             }
 
             const row = document.createElement('div');
-            row.className = 'flex items-center justify-between bg-slate-900 border border-slate-800 px-3 py-2.5 rounded-lg gap-2';
+            row.className = 'flex items-center justify-between bg-white/5 border border-white/10 px-3 py-2 rounded-xl gap-2';
 
             const infoWrap = document.createElement('div');
             infoWrap.className = 'min-w-0';
@@ -824,8 +836,8 @@
 
             const copyBtn = document.createElement('button');
             copyBtn.type = 'button';
-            copyBtn.className = 'bg-white/10 hover:bg-white/20 text-white text-[11px] font-semibold px-2.5 py-1.5 rounded-md shrink-0 transition';
-            copyBtn.textContent = '📋 Salin';
+            copyBtn.className = 'bg-white/10 hover:bg-white/20 text-white text-[11px] font-semibold px-2.5 py-1.5 rounded-lg shrink-0 transition';
+            copyBtn.textContent = 'Salin';
             copyBtn.addEventListener('click', () => salinTokenVip(copyBtn, kodeSaja));
 
             row.appendChild(infoWrap);
@@ -835,20 +847,24 @@
         }
 
         resultEl.classList.remove('hidden');
+        setStatusKartuVip(true);
       } catch (err) {
         localStorage.removeItem('siapcpns_vip_code');
         resultEl.classList.add('hidden');
-        errorEl.classList.remove('hidden');
+        setStatusKartuVip(false);
+        if (!kodeTersimpan) {
+          errorEl.classList.remove('hidden');
+        }
       } finally {
         btnEl.disabled = false;
-        btnEl.textContent = 'Buka Token';
+        btnEl.textContent = 'Buka';
       }
     }
 
     function salinTokenVip(btn, kode) {
       navigator.clipboard.writeText(kode).then(() => {
         const teksAsli = btn.textContent;
-        btn.textContent = '✅ Tersalin';
+        btn.textContent = '✓ Disalin';
         btn.classList.add('bg-emerald-600');
         setTimeout(() => {
           btn.textContent = teksAsli;
@@ -861,9 +877,12 @@
       localStorage.removeItem('siapcpns_vip_code');
       document.getElementById('input-kode-vip').value = '';
       document.getElementById('vip-result').classList.add('hidden');
+      setStatusKartuVip(false);
     }
 
-    // Inisialisasi halaman saat dimuat
+    // =========================================================================
+    // 6. INISIALISASI SAAT HALAMAN DIMUAT
+    // =========================================================================
     window.addEventListener('DOMContentLoaded', () => {
       const savedName = localStorage.getItem('siapcpns_claimed_name');
       if (savedName) {
@@ -877,5 +896,73 @@
     });
   </script>
 
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+let idx=0,kunci=0;
+const sl=[...document.querySelectorAll('.slide')],tb=[...document.querySelectorAll('.tabs button')],dt=[...document.querySelectorAll('.dots i')],st=document.getElementById('stage');
+function ke(i){idx=Math.max(0,Math.min(3,i));[sl,dt].forEach(a=>a.forEach((e,n)=>e.classList.toggle('on',n===idx)));tb.forEach((e,n)=>e.setAttribute('aria-current',n===idx))}
+ke(0);
+st.addEventListener('wheel',e=>{e.preventDefault();const d=Math.abs(e.deltaY)>Math.abs(e.deltaX)?e.deltaY:e.deltaX,t=Date.now();if(t>kunci&&Math.abs(d)>12){ke(idx+Math.sign(d));kunci=t+750}},{passive:false});
+let x0,y0;
+st.addEventListener('touchstart',e=>{x0=e.touches[0].clientX;y0=e.touches[0].clientY},{passive:true});
+st.addEventListener('touchend',e=>{const dx=x0-e.changedTouches[0].clientX,dy=y0-e.changedTouches[0].clientY,d=Math.abs(dx)>Math.abs(dy)?dx:dy;if(Math.abs(d)>45)ke(idx+Math.sign(d))});
+addEventListener('keydown',e=>{if(document.body.style.overflow==='hidden'||e.target.tagName==='INPUT')return;if(['ArrowRight','ArrowDown','PageDown'].includes(e.key))ke(idx+1);if(['ArrowLeft','ArrowUp','PageUp'].includes(e.key))ke(idx-1)});
+
+(function(){
+if(!window.THREE)return;
+const cv=document.getElementById('gl');let R;
+try{R=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true})}catch(e){return}
+R.setPixelRatio(Math.min(devicePixelRatio,2));
+const sc=new THREE.Scene(),cam=new THREE.PerspectiveCamera(40,1,.1,100);cam.position.z=12;
+sc.add(new THREE.HemisphereLight(0xffffff,0x3b1d8f,.85));
+const L=new THREE.DirectionalLight(0xffffff,.65);L.position.set(-3,5,6);sc.add(L);
+const mat=new THREE.MeshPhongMaterial({vertexColors:true,shininess:90,specular:0x8877cc});
+const N=160;
+// 4 bentuk: tombol play, lembar dokumen, kunci, kado
+const bentuk=[
+ [[-1.4,2],[2,0],[-1.4,-2],[-1.4,1.4],[-.3,.8]],
+ [[.5,2.1],[-1.5,2.1],[-1.5,-2.1],[1.5,-2.1],[1.5,1.1],[.5,2.1],[.5,1.1],[1.5,1.1],[-.8,.1],[.8,-.1],[-.8,-1],[.6,-1.1]],
+ [[-.9,.2],[-2.2,.9],[-2.2,-.9],[-.9,-.4],[-.3,0],[2.2,0],[2.2,-1],[1.5,-.2],[1.2,-.9]],
+ [[-1.7,.7],[-1.7,-1.9],[1.7,-1.9],[1.7,.7],[-1.7,.7],[0,.8],[-1.1,2],[0,.8],[1.1,2],[0,.8],[0,-1.9]]
+].map((p,k)=>new THREE.CatmullRomCurve3(p.map((v,i)=>new THREE.Vector3(v[0],v[1],Math.sin(i*1.7+k)*.35)),false,'catmullrom',.25).getSpacedPoints(N));
+const c1=new THREE.Color('#6d45f5'),c2=new THREE.Color('#f6f0ff'),tmp=new THREE.Color();
+function warnai(g,f){const p=g.attributes.position,a=[];for(let i=0;i<p.count;i++){tmp.copy(c1).lerp(c2,Math.min(1,Math.max(0,f(p,i))));a.push(tmp.r,tmp.g,tmp.b)}g.setAttribute('color',new THREE.Float32BufferAttribute(a,3));return g}
+const grad=(p,i)=>.5+(p.getY(i)-p.getX(i))*.2;
+const grup=new THREE.Group();sc.add(grup);
+const pipa=new THREE.Mesh(new THREE.BufferGeometry(),mat);grup.add(pipa);
+const bola=r=>new THREE.Mesh(warnai(new THREE.SphereGeometry(r,32,24),(p,i)=>.5+p.getY(i)/r*.6),mat);
+const u1=bola(.34),u2=bola(.34),titik=bola(.5);grup.add(u1,u2,titik);
+const warna=(g)=>new THREE.Mesh(warnai(g,(p,i)=>.5+p.getY(i)*.45),mat);
+// teman 3D kanan, beda tiap fitur: target, tumpukan buku, koin, permata
+const teman=[0,1,2,3].map(k=>{const G=new THREE.Group();
+ if(k===0)[1.5,1,.5].forEach(r=>G.add(warna(new THREE.TorusGeometry(r,.17,20,64))));
+ if(k===1)[-.6,0,.6].forEach((y,n)=>{const m=warna(new THREE.BoxGeometry(2.4,.4,1.7));m.position.y=y;m.rotation.y=n*.35;G.add(m)});
+ if(k===2)[[-.8,-.6],[.5,.1],[-.2,1.1]].forEach(([x,y],n)=>{const m=warna(new THREE.CylinderGeometry(.75,.75,.2,40));m.position.set(x,y,n*.3);m.rotation.set(1.2,0,n*.5);G.add(m)});
+ if(k===3)[[0,0,1.2],[1.4,1.2,.5],[-1.3,-1,.4]].forEach(([x,y,r])=>{const m=warna(new THREE.OctahedronGeometry(r));m.position.set(x,y,0);G.add(m)});
+ sc.add(G);return G});
+function bangun(v){const i=Math.min(2,Math.floor(v)),f=v-i,e=f*f*(3-2*f);
+ const pts=bentuk[i].map((p,n)=>p.clone().lerp(bentuk[i+1][n],e));
+ pipa.geometry.dispose();pipa.geometry=warnai(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts),N,.34,20),grad);
+ u1.position.copy(pts[0]);u2.position.copy(pts[N])}
+let v=0,lama=-1,hp=false,mx=0,my=0;
+function ukur(){const w=cv.clientWidth,h=cv.clientHeight;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();hp=innerWidth<=700}
+new ResizeObserver(ukur).observe(cv);ukur();
+addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5});
+const diam=matchMedia('(prefers-reduced-motion: reduce)').matches;
+(function loop(ms){requestAnimationFrame(loop);const t=diam?0:(ms||0)/1000;
+ v+=(idx-v)*(diam?1:.07);if(Math.abs(idx-v)<.002)v=idx;
+ if(v!==lama){bangun(v);lama=v}
+ const hh=Math.tan(Math.PI/9)*12,hw=hh*cam.aspect;
+ const s=hp?Math.min(hw/3,hh/4):Math.min(hw/5.6,hh/3.2);
+ grup.scale.setScalar(s);grup.position.set(hp?0:-hw*.47,(hp?hh*.47:0)+Math.sin(t*1.2)*.12,0);
+ grup.rotation.set(my*.35+Math.sin(t*.7)*.08,v*Math.PI*2+Math.sin(t*.8)*.3+mx*.6,0);
+ titik.position.set(2.4+Math.cos(t)*.25,1.9+Math.sin(t*1.4)*.25,0);
+ teman.forEach((G,k)=>{const d=k-v,a=Math.max(0,1-Math.abs(d));
+  G.visible=a>.01;G.scale.setScalar(a*(hp?s*.45:s*.95));
+  G.position.set(hw*(hp?.7:.78),(hp?hh*.7:hh*.55)-d*3+Math.sin(t+k)*.15,hp?0:-1);
+  G.rotation.set(.5+Math.sin(t*.5)*.3,t*.5+d*3,.2)});
+ R.render(sc,cam)})();
+})();
+</script>
 </body>
 </html>
