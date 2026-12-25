@@ -1769,95 +1769,74 @@
       });
     }
 
-    // -------------------------------------------------------------------------
-    // KONTROL SWIPE SENTUH TERKALIBRASI (TIDAK TERLALU SENSITIF)
-    // - Deadzone 16px agar tap tombol/link tetap normal & geseran kecil diabaikan
-    // - Tahanan geser (resistance) 0.45 agar gerakan terasa mantap & terkendali
-    // - Ambang pindah slide jelas (>= 22% tinggi layar atau minimal 90px)
-    // - Maksimal berpindah tepat 1 slide per 1 kali swipe
-    // -------------------------------------------------------------------------
-    let touchActive = false;
-    let touchDecided = false;
-    let touchIsHorizontal = false;
-    let touchStartX = 0;
-    let touchStartY = 0;
-    let touchLastX = 0;
-    let touchStartTime = 0;
-    let touchBaseLeft = 0;
+    // Geser kiri/atas = berikutnya, kanan/bawah = sebelumnya. Visual tetap horizontal.
+    let touch = null;
 
     scroller.addEventListener('touchstart', (e) => {
       if (adaModalTerbuka() || e.touches.length !== 1) return;
       const t = e.touches[0];
-      touchActive = true;
-      touchDecided = false;
-      touchIsHorizontal = false;
-      touchStartX = t.clientX;
-      touchStartY = t.clientY;
-      touchLastX = t.clientX;
-      touchStartTime = performance.now();
-      touchBaseLeft = activeSlide * (scroller.clientWidth || 1);
+      touch = { x: t.clientX, y: t.clientY, axis: null, base: 0, delta: 0, v: 0, time: performance.now() };
     }, { passive: true });
 
     scroller.addEventListener('touchmove', (e) => {
-      if (!touchActive || e.touches.length !== 1) return;
+      if (!touch || e.touches.length !== 1) return;
       const t = e.touches[0];
-      const dx = t.clientX - touchStartX;
-      const dy = t.clientY - touchStartY;
-      touchLastX = t.clientX;
+      const dx = t.clientX - touch.x;
+      const dy = t.clientY - touch.y;
 
-      if (!touchDecided) {
-        const dist = Math.hypot(dx, dy);
-        if (dist < 16) return; // Deadzone agar sentuhan ringan tidak memicu swipe
-        touchDecided = true;
-        touchIsHorizontal = Math.abs(dx) > Math.abs(dy) * 1.15;
-        if (touchIsHorizontal && animScrollRaf) {
+      if (!touch.axis) {
+        if (Math.hypot(dx, dy) < 8) return;
+        touch.axis = Math.abs(dx) >= Math.abs(dy) ? 'x' : 'y';
+        if (animScrollRaf) {
           cancelAnimationFrame(animScrollRaf);
           animScrollRaf = null;
         }
+        // Mulai dari posisi sekarang supaya tidak ada loncatan
+        touch.base = scroller.scrollLeft;
+        touch.x = t.clientX;
+        touch.y = t.clientY;
+        touch.time = performance.now();
+        e.preventDefault();
+        return;
       }
-
-      if (!touchIsHorizontal) return;
       e.preventDefault();
 
-      const w = scroller.clientWidth || 1;
-      const pushingPastStart = activeSlide === 0 && dx > 0;
-      const pushingPastEnd = activeSlide === TOTAL_SLIDES - 1 && dx < 0;
-      const resistance = (pushingPastStart || pushingPastEnd) ? 0.14 : 0.45;
-      const maxPreview = w * 0.42;
-      const resistedDx = Math.max(-maxPreview, Math.min(maxPreview, dx * resistance));
-      const maxScrollLeft = (TOTAL_SLIDES - 1) * w;
-      const nextLeft = Math.max(0, Math.min(maxScrollLeft, touchBaseLeft - resistedDx));
+      const d = touch.axis === 'x' ? dx : dy;
+      const now = performance.now();
+      const v = (d - touch.delta) / Math.max(1, now - touch.time);
+      touch.v = touch.v * 0.3 + v * 0.7;
+      touch.delta = d;
+      touch.time = now;
 
-      scroller.scrollLeft = nextLeft;
-      targetProgress = Math.max(0, Math.min(TOTAL_SLIDES - 1, nextLeft / w));
+      const w = scroller.clientWidth || 1;
+      const diUjung = (activeSlide === 0 && d > 0) || (activeSlide === TOTAL_SLIDES - 1 && d < 0);
+      const geser = Math.max(-w, Math.min(w, d * (diUjung ? 0.14 : 0.85)));
+      const next = Math.max(0, Math.min((TOTAL_SLIDES - 1) * w, touch.base - geser));
+
+      scroller.scrollLeft = next;
+      targetProgress = next / w;
     }, { passive: false });
 
-    function selesaikanSwipeSentuh() {
-      if (!touchActive) return;
-      const wasHorizontal = touchIsHorizontal;
-      touchActive = false;
-      touchDecided = false;
-      touchIsHorizontal = false;
-
-      if (!wasHorizontal) return;
+    function selesaikanSwipeSentuh(e) {
+      if (!touch) return;
+      const { axis, delta, v, time } = touch;
+      touch = null;
+      if (!axis) return;
 
       const w = scroller.clientWidth || 1;
-      const totalDx = touchLastX - touchStartX;
-      const absDx = Math.abs(totalDx);
-      const elapsedMs = Math.max(1, performance.now() - touchStartTime);
-      const velocity = absDx / elapsedMs; // px per ms
+      // Jari yang berhenti sebelum diangkat tidak dihitung flick
+      const speed = performance.now() - time < 80 ? v : 0;
+      const flick = Math.abs(speed) >= 0.4 && Math.abs(delta) >= 30 && Math.sign(speed) === Math.sign(delta);
+      const jauh = Math.abs(delta) >= Math.max(60, w * 0.18) && speed * Math.sign(delta) > -0.2;
 
-      const distanceThreshold = Math.max(72, w * 0.18);
-      const briskFlick = absDx >= 52 && velocity >= 0.52;
+      let target = activeSlide;
+      if (e.type !== 'touchcancel' && (flick || jauh)) target += delta < 0 ? 1 : -1;
+      target = Math.max(0, Math.min(TOTAL_SLIDES - 1, target));
 
-      if (absDx >= distanceThreshold || briskFlick) {
-        const arah = totalDx < 0 ? 1 : -1;
-        const target = Math.max(0, Math.min(TOTAL_SLIDES - 1, activeSlide + arah));
-        keSlide(target, 480);
-      } else {
-        // Kembalikan mulus ke slide semula jika geseran terlalu pendek
-        keSlide(activeSlide, 300);
-      }
+      // Durasi mengikuti kecepatan jari (kurva ease-out kubik)
+      const sisa = Math.abs(target * w - scroller.scrollLeft);
+      const durasi = flick ? 3 * sisa / Math.abs(speed) : 420;
+      keSlide(target, Math.max(240, Math.min(460, durasi)));
     }
 
     scroller.addEventListener('touchend', selesaikanSwipeSentuh, { passive: true });
