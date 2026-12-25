@@ -1,0 +1,3104 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="description" content="Portal Try Out CAT SKD CPNS 2026, Materi & Soal Siap Cetak, Kode Langganan, dan Klaim Token Gratis — SiapCPNS by Pak Fahri." />
+  <title>SiapCPNS 2026 — Portal 3D Try Out &amp; Materi by Pak Fahri</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
+  <style>
+    :root {
+      /* Palet dinamis (diinterpolasi mulus via JS mengikuti posisi swipe/scroll vertikal) */
+      --outer-a: #6c52ff;
+      --outer-b: #9f8bff;
+      --outer-c: #f6eeff;
+      --bar-left: #f6f1ff;
+      --bar-mid: #cfc3ff;
+      --bar-right: #6d4aff;
+      --accent: #a78bfa;
+      --accent-glow: rgba(124, 92, 255, 0.34);
+      --cta-a: #7456ff;
+      --cta-b: #ede7ff;
+      --cta-text: #0f0924;
+      --btn-admin-hover: #5c3df5;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: #f8fafc;
+      overflow: hidden;
+    }
+
+    /* Latar luar gradasi ungu–lavender–putih sesuai referensi */
+    .stage-backdrop {
+      position: fixed;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 10px;
+      background:
+        radial-gradient(circle at 12% 18%, rgba(255, 255, 255, 0.14) 0%, transparent 42%),
+        linear-gradient(108deg, var(--outer-a) 0%, var(--outer-b) 44%, var(--outer-c) 100%);
+      transition: background 0.1s linear;
+    }
+
+    @media (min-width: 640px) {
+      .stage-backdrop {
+        padding: 20px 24px 16px;
+        gap: 12px;
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .stage-backdrop {
+        padding: 28px 36px 20px;
+        gap: 14px;
+      }
+    }
+
+    /* Bingkai kartu hitam membulat utama */
+    .app-window {
+      position: relative;
+      width: 100%;
+      max-width: 1180px;
+      flex: 1 1 auto;
+      max-height: 700px;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      border-radius: 22px;
+      overflow: hidden;
+      background: #030307;
+      box-shadow:
+        0 38px 86px -22px rgba(38, 19, 108, 0.54),
+        0 14px 32px -12px rgba(10, 6, 30, 0.42),
+        0 0 0 1px rgba(255, 255, 255, 0.18);
+    }
+
+    @media (min-width: 768px) {
+      .app-window {
+        border-radius: 28px;
+      }
+    }
+
+    /* Header gradasi ciri khas tema sekarang */
+    .top-grad-bar {
+      position: relative;
+      z-index: 30;
+      flex-shrink: 0;
+      background: linear-gradient(90deg, var(--bar-left) 0%, var(--bar-mid) 34%, var(--bar-right) 100%);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.22);
+      box-shadow: 0 6px 24px -10px rgba(30, 10, 90, 0.4);
+    }
+
+    /* Teks navigasi dengan garis bawah meluncur mulus */
+    .nav-tab {
+      position: relative;
+      color: rgba(255, 255, 255, 0.82);
+      font-weight: 600;
+      transition: color 0.22s ease, transform 0.2s ease;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+
+    .nav-tab:hover {
+      color: #ffffff;
+    }
+
+    .nav-tab.is-active {
+      color: #ffffff;
+      font-weight: 800;
+    }
+
+    .nav-tab:focus-visible {
+      outline: 2px solid #ffffff;
+      outline-offset: 4px;
+      border-radius: 6px;
+    }
+
+    /* Indikator garis bawah aktif (berpindah mulus sesuai fractional scroll) */
+    .nav-indicator {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      height: 2.5px;
+      border-radius: 999px;
+      background: #ffffff;
+      box-shadow: 0 0 10px rgba(255, 255, 255, 0.72);
+      pointer-events: none;
+      transform-origin: left center;
+      will-change: transform, width;
+    }
+
+    /* Titik indikator aktif pada tab (member / token siap) */
+    .tab-status-dot {
+      display: none;
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: #34d399;
+      box-shadow: 0 0 8px #34d399;
+      margin-left: 4px;
+      vertical-align: middle;
+    }
+
+    .tab-status-dot.show {
+      display: inline-block;
+    }
+
+    /* Tombol Outline Admin di ujung kanan top bar */
+    .btn-admin-outline {
+      border: 1.5px solid rgba(255, 255, 255, 0.88);
+      color: #ffffff;
+      background: rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(8px);
+      transition: background 0.2s ease, color 0.2s ease, transform 0.15s ease;
+    }
+
+    .btn-admin-outline:hover {
+      background: #ffffff;
+      color: var(--btn-admin-hover);
+      transform: translateY(-1px);
+    }
+
+    /* Area panggung gelap berisi WebGL 3D + slider vertikal */
+    .stage-body {
+      position: relative;
+      flex: 1 1 auto;
+      min-height: 0;
+      width: 100%;
+      overflow: hidden;
+      background: #020206;
+    }
+
+    /* Cahaya atmosfer lembut di belakang logo 3D & mengikuti kursor halus */
+    .stage-aura {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(ellipse 46% 68% at var(--aura-x, 26%) var(--aura-y, 50%), var(--accent-glow) 0%, transparent 72%),
+        radial-gradient(ellipse 30% 38% at 92% 92%, var(--accent-glow) 0%, transparent 70%);
+      opacity: 0.78;
+    }
+
+    @media (max-width: 767px) {
+      .stage-aura {
+        background:
+          radial-gradient(ellipse 72% 44% at 50% 24%, var(--accent-glow) 0%, transparent 72%),
+          radial-gradient(ellipse 45% 32% at 94% 94%, var(--accent-glow) 0%, transparent 70%);
+      }
+    }
+
+    /* Grid tipis sangat halus agar nuansa kedalaman 3D lebih terasa */
+    .stage-grid {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      opacity: 0.14;
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.08) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.08) 1px, transparent 1px);
+      background-size: 46px 46px;
+      mask-image: radial-gradient(ellipse 68% 72% at 32% 50%, #000 10%, transparent 100%);
+      -webkit-mask-image: radial-gradient(ellipse 68% 72% at 32% 50%, #000 10%, transparent 100%);
+    }
+
+    /* Kanvas 3D Three.js memenuhi seluruh panggung hitam */
+    #scene3d {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    /* Fallback grafis 3D CSS/SVG bila WebGL tidak aktif */
+    #fallback3d {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      display: none;
+      align-items: center;
+      justify-content: flex-start;
+      padding-left: 8%;
+      overflow: hidden;
+      perspective: 900px;
+    }
+
+    #fallback3d.visible {
+      display: flex;
+    }
+
+    .fallback-badge {
+      width: clamp(170px, 28vw, 310px);
+      aspect-ratio: 1;
+      border-radius: 38px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.18), rgba(255, 255, 255, 0.04));
+      border: 1.5px solid rgba(255, 255, 255, 0.25);
+      box-shadow: 0 30px 90px -10px var(--accent-glow), inset 0 2px 12px rgba(255, 255, 255, 0.24);
+      color: var(--accent);
+      will-change: transform;
+      transition: color 0.3s ease;
+    }
+
+    @media (max-width: 767px) {
+      #fallback3d {
+        justify-content: center;
+        align-items: flex-start;
+        padding-left: 0;
+        padding-top: 8%;
+      }
+    }
+
+    /* Scrim gelap tipis di belakang teks agar keterbacaan selalu tajam */
+    .text-scrim {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      pointer-events: none;
+      background: linear-gradient(90deg, rgba(2, 2, 6, 0) 0%, rgba(2, 2, 6, 0.06) 42%, rgba(2, 2, 6, 0.56) 66%, rgba(2, 2, 6, 0.44) 100%);
+    }
+
+    @media (max-width: 767px) {
+      .text-scrim {
+        background: linear-gradient(180deg, rgba(2, 2, 6, 0) 0%, rgba(2, 2, 6, 0.08) 34%, rgba(2, 2, 6, 0.72) 52%, rgba(2, 2, 6, 0.90) 100%);
+      }
+    }
+
+    /* Jalur slide VERTIKAL terkontrol (anti terlalu sensitif saat swipe/scroll) */
+    .slides-track {
+      position: relative;
+      z-index: 10;
+      display: flex;
+      flex-direction: row;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      overscroll-behavior-x: contain;
+      scrollbar-width: none;
+      touch-action: none;
+    }
+
+    .slides-track::-webkit-scrollbar {
+      display: none;
+    }
+
+    .slide {
+      flex: 0 0 100%;
+      width: 100%;
+      height: 100%;
+      display: grid;
+      grid-template-columns: 1fr;
+      grid-template-rows: 42% 58%;
+      padding: 12px 38px 34px 20px;
+      align-items: center;
+    }
+
+    @media (min-width: 768px) {
+      .slide {
+        grid-template-columns: minmax(0, 1.06fr) minmax(0, 0.94fr);
+        grid-template-rows: 1fr;
+        padding: 28px 86px 40px 44px;
+        gap: 24px;
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .slide {
+        grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+        padding: 36px 96px 44px 52px;
+      }
+    }
+
+    /* Transisi teks halus saat slide aktif */
+    .slide-content {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: center;
+      min-width: 0;
+      max-width: 470px;
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease;
+    }
+
+    @media (max-width: 767px) {
+      .slide-content {
+        grid-row: 2;
+        align-self: end;
+        padding-bottom: 10px;
+        width: 100%;
+        max-width: 100%;
+      }
+    }
+
+    @media (min-width: 768px) {
+      .slide-content {
+        grid-column: 2;
+      }
+    }
+
+    .slide.is-away .slide-content {
+      opacity: 0.22;
+      transform: translateX(24px);
+    }
+
+    /* Judul besar dengan satu/dua kata aksen */
+    .hero-title {
+      font-size: clamp(1.75rem, 4.4vw, 3.45rem);
+      font-weight: 800;
+      line-height: 1.06;
+      letter-spacing: -0.025em;
+      color: #ffffff;
+      margin: 0;
+    }
+
+    .hero-accent {
+      color: var(--accent);
+      text-shadow: 0 0 32px var(--accent-glow);
+    }
+
+    /* Badge status mikro di atas judul */
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.92);
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      backdrop-filter: blur(10px);
+    }
+
+    .hero-badge.is-ready {
+      background: rgba(16, 185, 129, 0.18);
+      border-color: rgba(52, 211, 153, 0.45);
+      color: #a7f3d0;
+    }
+
+    /* Tombol CTA Pill gradasi khas referensi */
+    .cta-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 26px;
+      border-radius: 999px;
+      font-size: 13.5px;
+      font-weight: 800;
+      letter-spacing: -0.005em;
+      color: var(--cta-text);
+      background: linear-gradient(95deg, var(--cta-a) 0%, var(--cta-b) 100%);
+      box-shadow:
+        0 12px 30px -8px var(--accent-glow),
+        inset 0 1.5px 1px rgba(255, 255, 255, 0.65);
+      border: none;
+      cursor: pointer;
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease, filter 0.2s ease;
+      text-decoration: none;
+    }
+
+    .cta-pill:hover {
+      transform: translateY(-2px) scale(1.02);
+      filter: brightness(1.06);
+      box-shadow:
+        0 18px 36px -8px var(--accent-glow),
+        inset 0 1.5px 1px rgba(255, 255, 255, 0.85);
+    }
+
+    .cta-pill:active {
+      transform: translateY(0) scale(0.98);
+    }
+
+    .cta-pill:disabled {
+      opacity: 0.65;
+      cursor: wait;
+      transform: none;
+    }
+
+    .cta-pill-sm {
+      padding: 10px 20px;
+      font-size: 12.5px;
+    }
+
+    @media (max-width: 767px) {
+      .cta-pill {
+        padding: 11px 22px;
+        font-size: 13px;
+      }
+      .cta-pill-sm {
+        padding: 9px 18px;
+        font-size: 12px;
+      }
+    }
+
+    /* Chip passing grade halus di Slide 1 */
+    .pg-chip {
+      font-size: 11px;
+      font-weight: 600;
+      color: rgba(226, 232, 240, 0.88);
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      padding: 4px 10px;
+      border-radius: 999px;
+      backdrop-filter: blur(6px);
+    }
+
+    /* Rel navigasi VERTIKAL (panah ↑ ↓ + 4 titik vertikal di sisi kanan tengah) */
+    .vertical-rail {
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 25;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    @media (min-width: 768px) {
+      .vertical-rail {
+        right: 22px;
+        gap: 12px;
+      }
+    }
+
+    .rail-arrow {
+      width: 34px;
+      height: 34px;
+      border-radius: 999px;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      color: rgba(255, 255, 255, 0.86);
+      backdrop-filter: blur(10px);
+      cursor: pointer;
+      transition: background 0.2s ease, transform 0.2s ease, opacity 0.2s ease;
+    }
+
+    @media (min-width: 768px) {
+      .rail-arrow {
+        display: flex;
+      }
+    }
+
+    .rail-arrow:hover:not(:disabled) {
+      background: rgba(255, 255, 255, 0.22);
+      color: #fff;
+      transform: scale(1.08);
+    }
+
+    .rail-arrow:disabled {
+      opacity: 0.22;
+      cursor: default;
+    }
+
+    .dots-bar {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 9px;
+      padding: 10px 6px;
+      border-radius: 999px;
+      background: rgba(0, 0, 0, 0.38);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+    }
+
+    .dot-btn {
+      width: 8px;
+      height: 8px;
+      padding: 0;
+      border: none;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.32);
+      cursor: pointer;
+      transition: height 0.28s cubic-bezier(0.22, 1, 0.36, 1), background 0.28s ease, box-shadow 0.28s ease;
+    }
+
+    .dot-btn:hover {
+      background: rgba(255, 255, 255, 0.72);
+    }
+
+    .dot-btn.is-active {
+      height: 24px;
+      background: linear-gradient(180deg, var(--cta-a), var(--cta-b));
+      box-shadow: 0 0 12px var(--accent-glow);
+    }
+
+    @media (max-width: 767px) {
+      .dots-bar {
+        padding: 8px 5px;
+        gap: 7px;
+      }
+      .dot-btn {
+        width: 6px;
+        height: 6px;
+      }
+      .dot-btn.is-active {
+        height: 18px;
+      }
+    }
+
+    /* Petunjuk gestur scroll/swipe vertikal */
+    .gesture-hint {
+      position: absolute;
+      bottom: 16px;
+      left: 24px;
+      z-index: 22;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      color: rgba(255, 255, 255, 0.5);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      pointer-events: none;
+      transition: opacity 0.5s ease;
+    }
+
+    @media (max-width: 767px) {
+      .gesture-hint {
+        left: 20px;
+        bottom: 12px;
+        font-size: 10px;
+      }
+    }
+
+    .gesture-hint.hidden-hint {
+      opacity: 0;
+    }
+
+    /* Indikator counter slide kecil kanan bawah */
+    .slide-counter {
+      position: absolute;
+      bottom: 16px;
+      right: 26px;
+      z-index: 22;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      color: rgba(255, 255, 255, 0.45);
+      pointer-events: none;
+      display: none;
+    }
+
+    @media (min-width: 768px) {
+      .slide-counter {
+        display: block;
+      }
+    }
+
+    /* Footer super tipis di bawah kartu hitam */
+    .outer-footer {
+      flex-shrink: 0;
+      width: 100%;
+      max-width: 1180px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 6px 14px;
+      font-size: 11px;
+      color: #21154a;
+      background: rgba(255, 255, 255, 0.56);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.72);
+      border-radius: 999px;
+      padding: 6px 16px;
+      text-align: center;
+      line-height: 1.3;
+    }
+
+    @media (max-width: 639px) {
+      .outer-footer {
+        border-radius: 16px;
+        font-size: 10px;
+        padding: 6px 12px;
+        gap: 3px 10px;
+      }
+    }
+
+    /* =========================================================================
+       MODAL TEMA PORTAL 3D TERBARU (SENADA DENGAN .app-window & .top-grad-bar)
+       ========================================================================= */
+    .modal-backdrop-3d {
+      background: radial-gradient(circle at 50% 35%, rgba(16, 12, 34, 0.62) 0%, rgba(2, 2, 7, 0.84) 100%);
+      backdrop-filter: blur(14px) saturate(135%);
+      -webkit-backdrop-filter: blur(14px) saturate(135%);
+    }
+
+    /* Palet tema khusus per modal sesuai slide masing-masing */
+    #modal-vip {
+      --bar-left: rgb(255, 248, 235);
+      --bar-mid: rgb(224, 206, 255);
+      --bar-right: rgb(109, 74, 255);
+      --accent: rgb(252, 211, 77);
+      --accent-glow: rgba(252, 211, 77, 0.36);
+      --cta-a: rgb(245, 158, 11);
+      --cta-b: rgb(254, 243, 199);
+      --cta-text: #160c2e;
+      --btn-admin-hover: rgb(124, 58, 237);
+    }
+
+    #modal-gratis {
+      --bar-left: rgb(253, 242, 255);
+      --bar-mid: rgb(232, 198, 255);
+      --bar-right: rgb(139, 60, 246);
+      --accent: rgb(240, 171, 252);
+      --accent-glow: rgba(240, 171, 252, 0.36);
+      --cta-a: rgb(192, 132, 252);
+      --cta-b: rgb(253, 242, 255);
+      --cta-text: #160c2e;
+      --btn-admin-hover: rgb(126, 34, 206);
+    }
+
+    .portal-modal {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      width: 100%;
+      max-height: 88dvh;
+      border-radius: 26px;
+      overflow: hidden;
+      background: #030307;
+      box-shadow:
+        0 38px 86px -20px rgba(0, 0, 0, 0.88),
+        0 0 64px -18px var(--accent-glow),
+        0 0 0 1px rgba(255, 255, 255, 0.18);
+      animation: modalPop 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @keyframes modalPop {
+      from { opacity: 0; transform: translateY(16px) scale(0.96); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    /* Header gradasi modal yang identik dengan top-grad-bar utama */
+    .modal-grad-bar {
+      position: relative;
+      z-index: 10;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 15px 20px;
+      background: linear-gradient(90deg, var(--bar-left) 0%, var(--bar-mid) 36%, var(--bar-right) 100%);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.24);
+      box-shadow: 0 8px 24px -12px rgba(20, 8, 60, 0.55);
+    }
+
+    .modal-icon-chip {
+      width: 36px;
+      height: 36px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      background: rgba(23, 14, 56, 0.1);
+      border: 1px solid rgba(23, 14, 56, 0.12);
+      color: var(--btn-admin-hover);
+      backdrop-filter: blur(6px);
+    }
+
+    .modal-close-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-size: 13px;
+      font-weight: 800;
+      border: 1.5px solid rgba(255, 255, 255, 0.82);
+      color: #ffffff;
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(8px);
+      cursor: pointer;
+      transition: background 0.2s ease, color 0.2s ease, transform 0.15s ease;
+    }
+
+    .modal-close-btn:hover {
+      background: #ffffff;
+      color: var(--btn-admin-hover);
+      transform: scale(1.05);
+    }
+
+    /* Isi panggung gelap modal dengan aura & grid halus senada panggung 3D */
+    .modal-stage {
+      position: relative;
+      flex: 1 1 auto;
+      min-height: 0;
+      overflow-y: auto;
+      background: #030307;
+      padding: 20px;
+    }
+
+    .modal-stage::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(ellipse 75% 48% at 18% 0%, var(--accent-glow) 0%, transparent 72%),
+        radial-gradient(ellipse 55% 42% at 92% 100%, var(--accent-glow) 0%, transparent 72%);
+      opacity: 0.42;
+      z-index: 0;
+    }
+
+    .modal-stage::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.1;
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.09) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.09) 1px, transparent 1px);
+      background-size: 38px 38px;
+      mask-image: radial-gradient(ellipse 85% 85% at 50% 35%, #000 10%, transparent 100%);
+      -webkit-mask-image: radial-gradient(ellipse 85% 85% at 50% 35%, #000 10%, transparent 100%);
+      z-index: 0;
+    }
+
+    .modal-stage-inner {
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Kartu kaca obsidian di dalam modal */
+    .modal-glass-card {
+      background: linear-gradient(155deg, rgba(255, 255, 255, 0.06) 0%, rgba(255, 255, 255, 0.02) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.13);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(12px);
+    }
+
+    .token-vault-3d {
+      background:
+        radial-gradient(ellipse 80% 70% at 50% 0%, var(--accent-glow) 0%, transparent 78%),
+        linear-gradient(160deg, rgba(16, 13, 30, 0.94) 0%, rgba(7, 6, 15, 0.98) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      box-shadow:
+        0 18px 38px -14px rgba(0, 0, 0, 0.8),
+        inset 0 1px 0 rgba(255, 255, 255, 0.12);
+    }
+
+    .modal-accent-text {
+      color: var(--accent);
+      text-shadow: 0 0 22px var(--accent-glow);
+    }
+
+    .modal-accent-pill {
+      color: var(--accent);
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      box-shadow: 0 0 16px -6px var(--accent-glow);
+    }
+
+    .modal-ghost-btn {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: #f8fafc;
+      transition: background 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+    }
+
+    .modal-ghost-btn:hover {
+      background: rgba(255, 255, 255, 0.16);
+      border-color: rgba(255, 255, 255, 0.28);
+    }
+
+    .dark-input {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: #ffffff;
+      backdrop-filter: blur(8px);
+    }
+
+    .dark-input::placeholder {
+      color: rgba(148, 163, 184, 0.68);
+    }
+
+    .dark-input:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-glow);
+      background: rgba(255, 255, 255, 0.085);
+    }
+
+    .modal-checkbox {
+      accent-color: var(--cta-a);
+    }
+
+    .thin-scroll::-webkit-scrollbar {
+      width: 6px;
+    }
+    .thin-scroll::-webkit-scrollbar-thumb {
+      background: rgba(255, 255, 255, 0.22);
+      border-radius: 999px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="stage-backdrop" id="stage-backdrop">
+
+    <!-- BINGKAI KARTU HITAM UTAMA -->
+    <div class="app-window" id="app-window">
+
+      <!-- TOP BAR GRADASI (4 FITUR + BRAND WORDMARK + TOMBOL ADMIN) -->
+      <header class="top-grad-bar">
+        <div class="h-14 md:h-[68px] px-4 md:px-7 flex items-center justify-between gap-3">
+          <!-- Brand Wordmark (tanpa logo bulat SC) -->
+          <button type="button" onclick="keSlide(0)" class="flex items-center shrink-0 text-left focus:outline-none group" aria-label="Ke beranda Try Out">
+            <span class="leading-none group-hover:opacity-85 transition-opacity">
+              <span class="block font-extrabold text-[16px] md:text-[19px] tracking-tight text-[#170e38]">
+                Siap<span style="color: var(--btn-admin-hover);">CPNS</span>
+              </span>
+              <span class="block text-[10px] font-semibold text-[#3c2d73]/80 mt-0.5">
+                by Pak Fahri
+              </span>
+            </span>
+          </button>
+
+          <!-- Navigasi 4 Fitur Desktop -->
+          <nav class="hidden md:flex items-center gap-7" aria-label="Menu Utama">
+            <div class="relative flex items-center gap-7 py-2" id="nav-desktop-wrap">
+              <button type="button" class="nav-tab is-active text-sm" data-slide-target="0" aria-current="true">
+                Try Out
+              </button>
+              <button type="button" class="nav-tab text-sm" data-slide-target="1">
+                Materi
+              </button>
+              <button type="button" class="nav-tab text-sm" data-slide-target="2">
+                Langganan<span class="tab-status-dot" id="dot-vip-desktop" title="Member Aktif"></span>
+              </button>
+              <button type="button" class="nav-tab text-sm" data-slide-target="3">
+                Gratis<span class="tab-status-dot" id="dot-gratis-desktop" title="Token Siap"></span>
+              </button>
+              <span class="nav-indicator" id="nav-indicator-desktop"></span>
+            </div>
+
+            <a
+              href="https://wa.me/6282299687779?text=Halo%20Pak%20Fahri%2C%20saya%20butuh%20bantuan%20terkait%20SiapCPNS."
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn-admin-outline inline-flex items-center gap-1.5 text-xs font-bold px-4 py-2 rounded-xl shrink-0"
+              title="Hubungi WhatsApp Admin"
+            >
+              <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.15 1.6 5.95L0 24l6.33-1.66a11.86 11.86 0 0 0 5.73 1.46h.01c6.56 0 11.9-5.34 11.9-11.9 0-3.18-1.24-6.17-3.45-8.42ZM12.07 21.8h-.01a9.86 9.86 0 0 1-5.03-1.38l-.36-.21-3.76.99 1-3.66-.24-.38a9.87 9.87 0 0 1-1.51-5.26c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.13 1.03 7 2.9a9.83 9.83 0 0 1 2.9 7c0 5.45-4.44 9.89-9.89 9.89Zm5.43-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.48-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48 0 1.47 1.07 2.89 1.22 3.09.15.2 2.1 3.21 5.09 4.5.71.31 1.27.49 1.7.63.71.23 1.36.2 1.88.12.57-.09 1.76-.72 2.01-1.42.25-.7.25-1.29.17-1.42-.07-.12-.27-.2-.57-.35Z"/>
+              </svg>
+              <span>Admin</span>
+            </a>
+          </nav>
+
+          <!-- Tombol Admin Mobile -->
+          <a
+            href="https://wa.me/6282299687779?text=Halo%20Pak%20Fahri%2C%20saya%20butuh%20bantuan%20terkait%20SiapCPNS."
+            target="_blank"
+            rel="noopener noreferrer"
+            class="md:hidden btn-admin-outline inline-flex items-center gap-1.5 text-[11px] font-bold px-3 py-1.5 rounded-lg shrink-0"
+            title="Hubungi WhatsApp Admin"
+          >
+            <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.15 1.6 5.95L0 24l6.33-1.66a11.86 11.86 0 0 0 5.73 1.46h.01c6.56 0 11.9-5.34 11.9-11.9 0-3.18-1.24-6.17-3.45-8.42ZM12.07 21.8h-.01a9.86 9.86 0 0 1-5.03-1.38l-.36-.21-3.76.99 1-3.66-.24-.38a9.87 9.87 0 0 1-1.51-5.26c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.13 1.03 7 2.9a9.83 9.83 0 0 1 2.9 7c0 5.45-4.44 9.89-9.89 9.89Zm5.43-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.48-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48 0 1.47 1.07 2.89 1.22 3.09.15.2 2.1 3.21 5.09 4.5.71.31 1.27.49 1.7.63.71.23 1.36.2 1.88.12.57-.09 1.76-.72 2.01-1.42.25-.7.25-1.29.17-1.42-.07-.12-.27-.2-.57-.35Z"/>
+            </svg>
+            <span>Admin</span>
+          </a>
+        </div>
+
+        <!-- Baris 4 Tab Fitur Mobile -->
+        <nav class="md:hidden px-3 pb-2" aria-label="Menu Utama Mobile">
+          <div class="relative grid grid-cols-4 rounded-xl bg-[#160b3d]/22 p-0.5 backdrop-blur-sm" id="nav-mobile-wrap">
+            <button type="button" class="nav-tab is-active text-[11px] py-1.5 text-center rounded-lg" data-slide-target="0" aria-current="true">
+              Try Out
+            </button>
+            <button type="button" class="nav-tab text-[11px] py-1.5 text-center rounded-lg" data-slide-target="1">
+              Materi
+            </button>
+            <button type="button" class="nav-tab text-[11px] py-1.5 text-center rounded-lg" data-slide-target="2">
+              VIP<span class="tab-status-dot" id="dot-vip-mobile"></span>
+            </button>
+            <button type="button" class="nav-tab text-[11px] py-1.5 text-center rounded-lg" data-slide-target="3">
+              Gratis<span class="tab-status-dot" id="dot-gratis-mobile"></span>
+            </button>
+            <span class="nav-indicator" id="nav-indicator-mobile"></span>
+          </div>
+        </nav>
+      </header>
+
+      <!-- PANGGUNG 3D & 4 SLIDE VERTIKAL BERURUTAN -->
+      <main class="stage-body">
+        <div class="stage-aura" id="stage-aura"></div>
+        <div class="stage-grid" aria-hidden="true"></div>
+        <canvas id="scene3d" aria-hidden="true"></canvas>
+        <div id="fallback3d" aria-hidden="true">
+          <div class="fallback-badge" id="fallback-badge">
+            <svg id="fallback-svg" class="w-24 h-24 md:w-32 md:h-32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+              <rect x="2" y="3" width="20" height="14" rx="2.5"></rect>
+              <path d="M8 21h8M12 17v4M10 8l5 2.5L10 13V8z"></path>
+            </svg>
+          </div>
+        </div>
+        <div class="text-scrim"></div>
+
+        <!-- Jalur Slide VERTIKAL (Swipe / Scroll Atas–Bawah) -->
+        <div class="slides-track" id="slides-track" role="region" aria-roledescription="carousel" aria-label="4 Menu Utama SiapCPNS">
+
+          <!-- SLIDE 1: MASUK LAMAN TRY OUT -->
+          <section class="slide" data-slide="0" aria-label="1 dari 4: Masuk Laman Try Out">
+            <div class="hidden md:block"></div>
+            <div class="slide-content gap-3.5 md:gap-5">
+              <span class="hero-badge">
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+                SKD CPNS 2026 • CAT 110 Soal
+              </span>
+
+              <h1 class="hero-title">
+                Masuk Laman<br />
+                <span class="hero-accent">Try Out</span>
+              </h1>
+
+              <p class="text-[13px] md:text-[15px] text-slate-300/90 leading-relaxed max-w-md">
+                Mulai simulasi ujian CAT 100 menit lengkap dengan skor &amp; pembahasan otomatis untuk melatih ritme sebelum tes sesungguhnya.
+              </p>
+
+              <div class="flex flex-wrap items-center gap-1.5 md:gap-2">
+                <span class="pg-chip">TWK <strong class="text-white">30</strong> (PG 65)</span>
+                <span class="pg-chip">TIU <strong class="text-white">35</strong> (PG 80)</span>
+                <span class="pg-chip">TKP <strong class="text-white">45</strong> (PG 166)</span>
+              </div>
+
+              <div class="pt-1 flex flex-wrap items-center gap-3">
+                <a
+                  href="https://pakfahri.my.id/siapcpns"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="cta-pill"
+                >
+                  <span>Buka Website Try Out</span>
+                  <span aria-hidden="true">→</span>
+                </a>
+                <button
+                  type="button"
+                  onclick="keSlide(1)"
+                  class="text-xs font-semibold text-white/70 hover:text-white underline underline-offset-4 transition"
+                >
+                  Lihat materi dulu ↓
+                </button>
+              </div>
+            </div>
+          </section>
+
+          <!-- SLIDE 2: MATERI & SOAL SIAP CETAK -->
+          <section class="slide is-away" data-slide="1" aria-label="2 dari 4: Materi dan Soal Siap Cetak">
+            <div class="hidden md:block"></div>
+            <div class="slide-content gap-3.5 md:gap-5">
+              <span class="hero-badge">
+                <span class="w-1.5 h-1.5 rounded-full bg-cyan-300"></span>
+                PDF Siap Cetak • 02 / 04
+              </span>
+
+              <h2 class="hero-title">
+                Materi &amp;<br />
+                <span class="hero-accent">Soal Cetak</span>
+              </h2>
+
+              <p class="text-[13px] md:text-[15px] text-slate-300/90 leading-relaxed max-w-md">
+                Akses katalog modul belajar terstruktur &amp; bank latihan PDF TWK, TIU, serta TKP yang siap diunduh atau dicetak kapan saja.
+              </p>
+
+              <div class="flex flex-wrap items-center gap-1.5 md:gap-2">
+                <span class="pg-chip">Ringkasan Materi</span>
+                <span class="pg-chip">Paket Latihan PDF</span>
+                <span class="pg-chip">Kunci &amp; Bahas</span>
+              </div>
+
+              <div class="pt-1 flex flex-wrap items-center gap-3">
+                <a
+                  href="https://lynk.id/pakfahri"
+                  target="_blank"
+                  rel="noopener noreferrer nofollow"
+                  class="cta-pill"
+                >
+                  <span>Lihat Katalog Modul</span>
+                  <span aria-hidden="true">→</span>
+                </a>
+              </div>
+            </div>
+          </section>
+
+          <!-- SLIDE 3: BUKA KODE LANGGANAN (VIP) -->
+          <section class="slide is-away" data-slide="2" aria-label="3 dari 4: Buka Kode Langganan">
+            <div class="hidden md:block"></div>
+            <div class="slide-content gap-3.5 md:gap-5">
+              <span class="hero-badge" id="badge-vip-card">
+                <span class="w-1.5 h-1.5 rounded-full bg-amber-300"></span>
+                Member • Rp25rb
+              </span>
+
+              <h2 class="hero-title">
+                Buka Kode<br />
+                <span class="hero-accent">Langganan</span>
+              </h2>
+
+              <p class="text-[13px] md:text-[15px] text-slate-300/90 leading-relaxed max-w-md">
+                Masukkan kode member Anda untuk membuka rekap seluruh token ujian mingguan — atau daftar langganan rutin hanya Rp25.000.
+              </p>
+
+              <div class="flex flex-wrap items-center gap-1.5 md:gap-2">
+                <span class="pg-chip">1 Paket Baru / Minggu</span>
+                <span class="pg-chip">Rekap Semua Token</span>
+              </div>
+
+              <div class="pt-1 flex flex-wrap items-center gap-3">
+                <button
+                  type="button"
+                  onclick="bukaModal('modal-vip')"
+                  class="cta-pill"
+                >
+                  <span id="cta-vip-card">Masukkan Kode VIP</span>
+                  <span aria-hidden="true">→</span>
+                </button>
+                <a
+                  id="vip-daftar-link"
+                  href="https://lynk.id/pakfahri/vlqgzjlw304r"
+                  target="_blank"
+                  rel="noopener noreferrer nofollow"
+                  class="text-xs font-semibold text-amber-200/90 hover:text-amber-100 underline underline-offset-4 transition"
+                >
+                  Daftar Rp25.000 →
+                </a>
+              </div>
+            </div>
+          </section>
+
+          <!-- SLIDE 4: KLAIM TOKEN GRATIS -->
+          <section class="slide is-away" data-slide="3" aria-label="4 dari 4: Klaim Token Gratis">
+            <div class="hidden md:block"></div>
+            <div class="slide-content gap-3.5 md:gap-5">
+              <span class="hero-badge" id="badge-gratis-card">
+                <span class="w-1.5 h-1.5 rounded-full bg-fuchsia-300"></span>
+                Gratis 1 Paket • 04 / 04
+              </span>
+
+              <h2 class="hero-title">
+                Klaim Token<br />
+                <span class="hero-accent">Gratis</span>
+              </h2>
+
+              <p class="text-[13px] md:text-[15px] text-slate-300/90 leading-relaxed max-w-md">
+                Belum yakin? Isi data singkat sekali untuk langsung mendapatkan 1 paket token uji coba simulasi CAT gratis tanpa biaya.
+              </p>
+
+              <div class="flex flex-wrap items-center gap-1.5 md:gap-2">
+                <span class="pg-chip">Tanpa Biaya</span>
+                <span class="pg-chip">Langsung Tampil</span>
+                <span class="pg-chip">Siap Salin</span>
+              </div>
+
+              <div class="pt-1 flex flex-wrap items-center gap-3">
+                <button
+                  type="button"
+                  onclick="bukaModal('modal-gratis')"
+                  class="cta-pill"
+                >
+                  <span id="cta-gratis-card">Ambil Token Uji Coba</span>
+                  <span aria-hidden="true">→</span>
+                </button>
+              </div>
+            </div>
+          </section>
+
+        </div>
+
+        <!-- Rel Navigasi Vertikal Sisi Kanan (↑ •••• ↓) -->
+        <div class="vertical-rail" aria-label="Navigasi Halaman Vertikal">
+          <button type="button" class="rail-arrow" id="btn-prev" onclick="geserSlide(-1)" aria-label="Slide sebelumnya (atas)">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7" />
+            </svg>
+          </button>
+
+          <div class="dots-bar" role="tablist" aria-orientation="vertical" aria-label="Indikator Halaman">
+            <button type="button" class="dot-btn is-active" role="tab" aria-selected="true" aria-label="Slide 1: Try Out" data-dot-target="0"></button>
+            <button type="button" class="dot-btn" role="tab" aria-selected="false" aria-label="Slide 2: Materi" data-dot-target="1"></button>
+            <button type="button" class="dot-btn" role="tab" aria-selected="false" aria-label="Slide 3: Langganan" data-dot-target="2"></button>
+            <button type="button" class="dot-btn" role="tab" aria-selected="false" aria-label="Slide 4: Gratis" data-dot-target="3"></button>
+          </div>
+
+          <button type="button" class="rail-arrow" id="btn-next" onclick="geserSlide(1)" aria-label="Slide berikutnya (bawah)">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+            </svg>
+          </button>
+        </div>
+
+        <!-- Petunjuk Gestur Vertikal -->
+        <div class="gesture-hint" id="gesture-hint" aria-hidden="true">
+          <span class="hidden md:inline">Scroll / ↑ ↓</span>
+          <span class="md:hidden">Geser ↑↓</span>
+        </div>
+
+        <!-- Counter Slide Kanan Bawah -->
+        <div class="slide-counter" id="slide-counter" aria-hidden="true">01 / 04</div>
+      </main>
+    </div>
+
+    <!-- FOOTER TIPIS DI LUAR KARTU HITAM -->
+    <footer class="outer-footer">
+      <span class="opacity-85">Latihan mandiri — <strong>bukan situs resmi pemerintah/BKN/KemenPANRB</strong></span>
+      <span class="hidden sm:inline opacity-40">•</span>
+      <span class="font-semibold">© 2026 Pak Fahri (Kep. Bangka Belitung)</span>
+      <span class="opacity-40">•</span>
+      <button type="button" onclick="bukaModalLegal('privasi')" class="font-bold hover:text-[#4c2fe0] underline underline-offset-2">Privasi</button>
+      <span class="opacity-40">•</span>
+      <button type="button" onclick="bukaModalLegal('syarat')" class="font-bold hover:text-[#4c2fe0] underline underline-offset-2">Syarat</button>
+      <span class="opacity-40">•</span>
+      <a href="https://wa.me/6282299687779" target="_blank" rel="noopener noreferrer" class="font-bold hover:text-emerald-800 underline underline-offset-2">WA 0822-9968-7779</a>
+    </footer>
+  </div>
+
+  <!-- =========================================================================
+       MODAL 1: BUKA KODE LANGGANAN (TEMA PORTAL 3D — AMETHYST & AMBER GOLD)
+       ========================================================================= -->
+  <div id="modal-vip" class="fixed inset-0 z-50 hidden items-center justify-center modal-backdrop-3d p-4" onclick="tutupModalBackdrop(event, 'modal-vip')">
+    <div class="portal-modal max-w-md text-slate-100">
+      <!-- Top Bar Gradasi Identik Portal Utama -->
+      <div class="modal-grad-bar">
+        <div class="flex items-center gap-3 min-w-0">
+          <div class="modal-icon-chip" aria-hidden="true">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+              <path d="M3 17l1.5-9 4.5 4 3-6 3 6 4.5-4L21 17H3z"></path>
+              <path d="M4 20h16"></path>
+            </svg>
+          </div>
+          <div class="min-w-0">
+            <h3 class="text-[15px] font-extrabold text-[#170e38] leading-tight truncate">Buka Kode Langganan</h3>
+            <p class="text-[11px] font-semibold text-[#3c2d73]/80 truncate">Akses rekap seluruh token mingguan</p>
+          </div>
+        </div>
+        <button type="button" onclick="tutupModal('modal-vip')" class="modal-close-btn" aria-label="Tutup">
+          ✕
+        </button>
+      </div>
+
+      <!-- Panggung Obsidian + Aura -->
+      <div class="modal-stage thin-scroll">
+        <div class="modal-stage-inner space-y-4">
+          <div class="flex items-center justify-between gap-2">
+            <span class="hero-badge">
+              <span class="w-1.5 h-1.5 rounded-full bg-amber-300"></span>
+              Member VIP • 03 / 04
+            </span>
+            <span class="text-[11px] font-bold modal-accent-text">Rekap Mingguan</span>
+          </div>
+
+          <div>
+            <label for="input-kode-vip" class="block text-xs font-bold text-slate-200 mb-2">
+              Masukkan Kode Member Anda
+            </label>
+            <div class="flex items-center gap-2">
+              <input
+                type="text"
+                id="input-kode-vip"
+                placeholder="Contoh: VIP-9482-FAHRI"
+                class="dark-input flex-1 min-w-0 px-4 py-2.5 text-sm rounded-full uppercase tracking-wide transition"
+              />
+              <button
+                type="button"
+                onclick="cekKodeLangganan()"
+                id="btn-cek-vip"
+                class="cta-pill cta-pill-sm shrink-0"
+              >
+                Buka
+              </button>
+            </div>
+
+            <p id="vip-error" class="hidden text-xs text-rose-200 bg-rose-500/15 border border-rose-400/35 rounded-2xl px-3.5 py-2.5 mt-3">
+              Kode tidak ditemukan atau sudah tidak aktif. Cek kembali penulisan atau hubungi WA Admin.
+            </p>
+          </div>
+
+          <!-- Hasil Rekapan Token (Muncul Jika Aktif) -->
+          <div id="vip-result" class="hidden token-vault-3d rounded-2xl p-4 text-white space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <span class="hero-badge is-ready !py-1 !px-2.5 !text-[10px]">✓ Langganan Aktif</span>
+              <button type="button" onclick="keluarVip()" class="text-[11px] font-semibold text-slate-400 hover:text-white underline underline-offset-2 transition">
+                Ganti Kode
+              </button>
+            </div>
+
+            <div id="vip-token-list" class="space-y-2 max-h-56 overflow-y-auto thin-scroll pr-1"></div>
+
+            <a
+              href="https://pakfahri.my.id/siapcpns"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="cta-pill w-full text-center !py-3"
+            >
+              <span>Masuk ke Website Try Out</span>
+              <span aria-hidden="true">→</span>
+            </a>
+          </div>
+
+          <!-- Kotak Daftar Langganan Baru -->
+          <div id="vip-promo-box" class="modal-glass-card rounded-2xl p-4 space-y-3">
+            <div class="flex items-start justify-between gap-3">
+              <div>
+                <div class="text-xs font-extrabold text-white">Belum Punya Kode Langganan?</div>
+                <div class="text-[11px] text-slate-300/80 mt-0.5 leading-relaxed">
+                  1 paket soal baru tiap minggu + rekap semua token ujian.
+                </div>
+              </div>
+              <span class="modal-accent-pill text-xs font-extrabold px-3 py-1 rounded-full shrink-0">
+                Rp25.000
+              </span>
+            </div>
+            <a
+              href="https://lynk.id/pakfahri/vlqgzjlw304r"
+              target="_blank"
+              rel="noopener noreferrer nofollow"
+              class="cta-pill cta-pill-sm w-full text-center"
+            >
+              <span>Daftar Langganan via Lynk.id</span>
+              <span aria-hidden="true">→</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       MODAL 2: KLAIM TOKEN GRATIS (TEMA PORTAL 3D — ORCHID & MAGENTA LAVENDER)
+       ========================================================================= -->
+  <div id="modal-gratis" class="fixed inset-0 z-50 hidden items-center justify-center modal-backdrop-3d p-4" onclick="tutupModalBackdrop(event, 'modal-gratis')">
+    <div class="portal-modal max-w-md text-slate-100">
+      <!-- Top Bar Gradasi Identik Portal Utama -->
+      <div class="modal-grad-bar">
+        <div class="flex items-center gap-3 min-w-0">
+          <div class="modal-icon-chip" aria-hidden="true">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 9a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v2a2 2 0 0 0 0 4v2a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-2a2 2 0 0 0 0-4V9z"></path>
+            </svg>
+          </div>
+          <div class="min-w-0">
+            <h3 class="text-[15px] font-extrabold text-[#170e38] leading-tight truncate">Klaim Token Gratis</h3>
+            <p class="text-[11px] font-semibold text-[#3c2d73]/80 truncate">1 paket soal uji coba simulasi CAT</p>
+          </div>
+        </div>
+        <button type="button" onclick="tutupModal('modal-gratis')" class="modal-close-btn" aria-label="Tutup">
+          ✕
+        </button>
+      </div>
+
+      <!-- Panggung Obsidian + Aura -->
+      <div class="modal-stage thin-scroll">
+        <div class="modal-stage-inner">
+          <!-- Tampilan Form Klaim -->
+          <div id="form-container" class="space-y-4">
+            <div class="flex items-center justify-between gap-2">
+              <span class="hero-badge">
+                <span class="w-1.5 h-1.5 rounded-full bg-fuchsia-300"></span>
+                Gratis 1 Paket • 04 / 04
+              </span>
+              <span class="text-[11px] font-bold modal-accent-text">Langsung Tampil</span>
+            </div>
+
+            <iframe name="hidden_iframe" id="hidden_iframe" style="display:none;"></iframe>
+
+            <form
+              id="gform"
+              action="https://docs.google.com/forms/d/e/1FAIpQLSchCgoFYYKTJPoaHxqDV1OqDzL4l9jMsaVPkK3gGhOje6gh5Q/formResponse"
+              method="POST"
+              target="hidden_iframe"
+              class="space-y-3.5"
+            >
+              <div>
+                <label for="nama" class="block text-xs font-bold text-slate-200 mb-1.5">Nama Lengkap</label>
+                <input
+                  type="text"
+                  id="nama"
+                  name="entry.206431608"
+                  required
+                  placeholder="Contoh: Budi Santoso"
+                  class="dark-input w-full px-4 py-2.5 text-sm rounded-2xl transition"
+                />
+              </div>
+
+              <div>
+                <label for="ig" class="block text-xs font-bold text-slate-200 mb-1.5">Username Instagram</label>
+                <div class="relative">
+                  <span class="absolute inset-y-0 left-0 pl-4 z-10 pointer-events-none flex items-center text-slate-300 text-sm font-semibold">@</span>
+                  <input
+                    type="text"
+                    id="ig"
+                    name="entry.866224951"
+                    required
+                    placeholder="username_ig_kamu"
+                    class="dark-input w-full pl-9 pr-4 py-2.5 text-sm rounded-2xl transition"
+                  />
+                </div>
+              </div>
+
+              <div>
+                <label for="instansi" class="block text-xs font-bold text-slate-200 mb-1.5">Instansi yang Dituju</label>
+                <input
+                  type="text"
+                  id="instansi"
+                  name="entry.355179076"
+                  required
+                  placeholder="Contoh: Kemenkumham / Kejaksaan / Pemprov"
+                  class="dark-input w-full px-4 py-2.5 text-sm rounded-2xl transition"
+                />
+              </div>
+
+              <label class="modal-glass-card flex items-start gap-2.5 cursor-pointer p-3.5 rounded-2xl">
+                <input
+                  type="checkbox"
+                  required
+                  class="modal-checkbox mt-0.5 w-4 h-4 rounded shrink-0"
+                />
+                <span class="text-[11px] text-slate-300 leading-snug">
+                  Saya menyetujui
+                  <button type="button" onclick="bukaModalLegal('privasi')" class="modal-accent-text font-semibold underline underline-offset-2 hover:text-white">Kebijakan Privasi</button>
+                  bahwa data digunakan untuk pencatatan peserta &amp; pemberian akses token.
+                </span>
+              </label>
+
+              <button
+                type="submit"
+                id="submit-btn"
+                class="cta-pill w-full !py-3"
+              >
+                <span>Tampilkan Token Uji Coba</span>
+                <span aria-hidden="true">→</span>
+              </button>
+            </form>
+          </div>
+
+          <!-- Tampilan Sukses Token Gratis -->
+          <div id="success-container" class="hidden text-center space-y-4">
+            <div class="space-y-1.5">
+              <span class="hero-badge is-ready mx-auto">✓ Token Siap Digunakan</span>
+              <h4 class="text-lg font-extrabold text-white pt-1">
+                Halo, <span id="peserta-nama" class="modal-accent-text">Peserta</span>!
+              </h4>
+              <p class="text-xs text-slate-300/90">
+                Salin kode di bawah untuk langsung masuk simulasi CAT.
+              </p>
+            </div>
+
+            <div class="token-vault-3d text-white rounded-2xl p-4">
+              <div class="text-[10px] uppercase tracking-[0.18em] text-slate-400 font-bold mb-1.5">KODE TOKEN UJIAN</div>
+              <div id="token-display" class="text-2xl font-mono font-extrabold tracking-wider modal-accent-text select-all">
+                Memuat...
+              </div>
+              <div class="mt-3.5 flex gap-2">
+                <button
+                  type="button"
+                  onclick="salinToken()"
+                  id="copy-btn"
+                  class="modal-ghost-btn flex-1 text-xs font-bold py-2.5 px-3 rounded-full"
+                >
+                  Salin Kode Token
+                </button>
+                <button
+                  type="button"
+                  onclick="ambilToken()"
+                  title="Muat ulang token"
+                  class="modal-ghost-btn text-xs font-bold py-2.5 px-3.5 rounded-full"
+                >
+                  ↻
+                </button>
+              </div>
+            </div>
+
+            <a
+              href="https://pakfahri.my.id/siapcpns"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="cta-pill w-full !py-3"
+            >
+              <span>Masuk ke Website Try Out</span>
+              <span aria-hidden="true">→</span>
+            </a>
+
+            <div class="flex items-center justify-between text-[11px] pt-1">
+              <button
+                type="button"
+                onclick="pindahKeLangganan()"
+                class="modal-accent-text font-bold hover:text-white hover:underline underline-offset-2 transition"
+              >
+                Mau rutin tiap minggu? Cek Langganan
+              </button>
+              <button
+                type="button"
+                onclick="resetForm()"
+                class="text-slate-400 hover:text-slate-200 underline underline-offset-2 transition"
+              >
+                Ganti peserta
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       MODAL 3: LEGALITAS (KEBIJAKAN PRIVASI & SYARAT KETENTUAN — TEMA DINAMIS)
+       ========================================================================= -->
+  <div id="legal-modal" class="fixed inset-0 z-[60] hidden items-center justify-center modal-backdrop-3d p-4" onclick="tutupModalBackdrop(event, 'legal-modal')">
+    <div class="portal-modal max-w-lg text-slate-200">
+      <div class="modal-grad-bar">
+        <div class="min-w-0">
+          <h3 id="lm-title" class="text-[15px] font-extrabold text-[#170e38] leading-tight truncate">Kebijakan Privasi</h3>
+          <p class="text-[11px] font-semibold text-[#3c2d73]/80 truncate">SiapCPNS by Pak Fahri</p>
+        </div>
+        <button type="button" onclick="tutupModal('legal-modal')" class="modal-close-btn" aria-label="Tutup">
+          ✕
+        </button>
+      </div>
+
+      <div class="modal-stage thin-scroll">
+        <div class="modal-stage-inner">
+          <div id="lm-body" class="space-y-3 text-xs text-slate-300 leading-relaxed"></div>
+
+          <div class="mt-5 pt-4 border-t border-white/10 flex justify-end">
+            <button type="button" onclick="tutupModal('legal-modal')" class="cta-pill cta-pill-sm">
+              Saya Mengerti
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. PALET WARNA & KONFIGURASI 4 SLIDE
+    // =========================================================================
+    const TOTAL_SLIDES = 4;
+    const PALETTES = [
+      // 0: Try Out — Ungu–Lavender–Putih
+      {
+        outerA: [108, 82, 255],
+        outerB: [159, 139, 255],
+        outerC: [246, 238, 255],
+        barLeft: [246, 241, 255],
+        barMid: [207, 195, 255],
+        barRight: [109, 74, 255],
+        accent: [167, 139, 250],
+        ctaA: [116, 86, 255],
+        ctaB: [237, 231, 255],
+        btnHover: [92, 61, 245],
+        rim1: 0x7c5cff,
+        rim2: 0xc4b5fd,
+        bounce: 0x4b2ce0,
+        body: 0xf1ecff,
+        sub: 0xd9d0ff,
+        emissive: 0x2e1a8f
+      },
+      // 1: Materi & Soal — Indigo–Biru–Sian
+      {
+        outerA: [37, 99, 235],
+        outerB: [122, 168, 255],
+        outerC: [236, 248, 255],
+        barLeft: [238, 247, 255],
+        barMid: [186, 218, 255],
+        barRight: [59, 110, 246],
+        accent: [103, 232, 249],
+        ctaA: [56, 189, 248],
+        ctaB: [220, 252, 231],
+        btnHover: [29, 78, 216],
+        rim1: 0x38bdf8,
+        rim2: 0x6ee7b7,
+        bounce: 0x1d4ed8,
+        body: 0xe8f6ff,
+        sub: 0xbde0ff,
+        emissive: 0x0b3f70
+      },
+      // 2: Langganan VIP — Royal Amethyst–Emas Amber
+      {
+        outerA: [91, 60, 232],
+        outerB: [167, 139, 250],
+        outerC: [255, 246, 230],
+        barLeft: [255, 248, 235],
+        barMid: [224, 206, 255],
+        barRight: [109, 74, 255],
+        accent: [252, 211, 77],
+        ctaA: [245, 158, 11],
+        ctaB: [254, 243, 199],
+        btnHover: [124, 58, 237],
+        rim1: 0xf59e0b,
+        rim2: 0xfde68a,
+        bounce: 0x6d28d9,
+        body: 0xfff5e0,
+        sub: 0xfce6bd,
+        emissive: 0x5c3408
+      },
+      // 3: Gratis (Klaim Token) — Orchid–Magenta–Lavender
+      {
+        outerA: [124, 58, 237],
+        outerB: [192, 132, 252],
+        outerC: [253, 240, 255],
+        barLeft: [253, 242, 255],
+        barMid: [232, 198, 255],
+        barRight: [139, 60, 246],
+        accent: [240, 171, 252],
+        ctaA: [192, 132, 252],
+        ctaB: [253, 242, 255],
+        btnHover: [126, 34, 206],
+        rim1: 0xd946ef,
+        rim2: 0xf5d0fe,
+        bounce: 0x7e22ce,
+        body: 0xfaeaff,
+        sub: 0xf0ccff,
+        emissive: 0x50146e
+      }
+    ];
+
+    const FALLBACK_ICONS = [
+      '<rect x="2" y="3" width="20" height="14" rx="2.5"></rect><path d="M8 21h8M12 17v4M10 8l5 2.5L10 13V8z"></path>',
+      '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><path d="M14 2v6h6M8 13h8M8 17h5"></path>',
+      '<path d="M3 17l1.5-9 4.5 4 3-6 3 6 4.5-4L21 17H3z"></path><path d="M4 20h16"></path>',
+      '<path d="M3 9a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v1.5a1.5 1.5 0 0 0 0 3V15a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-1.5a1.5 1.5 0 0 0 0-3V9z"></path><path d="M15 7v10" stroke-dasharray="2 2"></path>'
+    ];
+
+    const rootStyle = document.documentElement.style;
+    const scroller = document.getElementById('slides-track');
+    const slides = Array.from(document.querySelectorAll('.slide'));
+    const dotBtns = Array.from(document.querySelectorAll('.dot-btn'));
+    const desktopTabs = Array.from(document.querySelectorAll('#nav-desktop-wrap .nav-tab'));
+    const mobileTabs = Array.from(document.querySelectorAll('#nav-mobile-wrap .nav-tab'));
+    const indicatorDesktop = document.getElementById('nav-indicator-desktop');
+    const indicatorMobile = document.getElementById('nav-indicator-mobile');
+    const btnPrev = document.getElementById('btn-prev');
+    const btnNext = document.getElementById('btn-next');
+    const gestureHint = document.getElementById('gesture-hint');
+    const slideCounter = document.getElementById('slide-counter');
+    const fallbackBadge = document.getElementById('fallback-badge');
+    const fallbackSvg = document.getElementById('fallback-svg');
+
+    let targetProgress = 0;   // 0..3 posisi progres slide
+    let currentProgress = 0;  // terinterpolasi mulus untuk 3D & warna
+    let activeSlide = 0;
+    let hintHidden = false;
+
+    function lerp(a, b, t) {
+      return a + (b - a) * t;
+    }
+
+    function lerpRgbStr(a, b, t, alpha) {
+      const r = Math.round(lerp(a[0], b[0], t));
+      const g = Math.round(lerp(a[1], b[1], t));
+      const bl = Math.round(lerp(a[2], b[2], t));
+      return alpha !== undefined ? `rgba(${r}, ${g}, ${bl}, ${alpha})` : `rgb(${r}, ${g}, ${bl})`;
+    }
+
+    function updateThemeColors(p) {
+      const clamped = Math.max(0, Math.min(TOTAL_SLIDES - 1, p));
+      const i0 = Math.floor(clamped);
+      const i1 = Math.min(TOTAL_SLIDES - 1, i0 + 1);
+      const t = clamped - i0;
+      const a = PALETTES[i0];
+      const b = PALETTES[i1];
+
+      rootStyle.setProperty('--outer-a', lerpRgbStr(a.outerA, b.outerA, t));
+      rootStyle.setProperty('--outer-b', lerpRgbStr(a.outerB, b.outerB, t));
+      rootStyle.setProperty('--outer-c', lerpRgbStr(a.outerC, b.outerC, t));
+      rootStyle.setProperty('--bar-left', lerpRgbStr(a.barLeft, b.barLeft, t));
+      rootStyle.setProperty('--bar-mid', lerpRgbStr(a.barMid, b.barMid, t));
+      rootStyle.setProperty('--bar-right', lerpRgbStr(a.barRight, b.barRight, t));
+      rootStyle.setProperty('--accent', lerpRgbStr(a.accent, b.accent, t));
+      rootStyle.setProperty('--accent-glow', lerpRgbStr(a.accent, b.accent, t, 0.38));
+      rootStyle.setProperty('--cta-a', lerpRgbStr(a.ctaA, b.ctaA, t));
+      rootStyle.setProperty('--cta-b', lerpRgbStr(a.ctaB, b.ctaB, t));
+      rootStyle.setProperty('--btn-admin-hover', lerpRgbStr(a.btnHover, b.btnHover, t));
+    }
+
+    function updateNavIndicator(tabs, indicator, p) {
+      if (!tabs.length || !indicator) return;
+      const wrap = indicator.parentElement;
+      if (!wrap || wrap.offsetWidth === 0) return;
+
+      const clamped = Math.max(0, Math.min(TOTAL_SLIDES - 1, p));
+      const i0 = Math.floor(clamped);
+      const i1 = Math.min(TOTAL_SLIDES - 1, i0 + 1);
+      const t = clamped - i0;
+
+      const el0 = tabs[i0];
+      const el1 = tabs[i1];
+      const x = lerp(el0.offsetLeft, el1.offsetLeft, t);
+      const w = lerp(el0.offsetWidth, el1.offsetWidth, t);
+      indicator.style.transform = `translate3d(${x}px, 0, 0)`;
+      indicator.style.width = `${w}px`;
+    }
+
+    function syncActiveUI(idx) {
+      activeSlide = idx;
+      slides.forEach((s, i) => s.classList.toggle('is-away', i !== idx));
+
+      [desktopTabs, mobileTabs].forEach((list) => {
+        list.forEach((btn, i) => {
+          const isAct = i === idx;
+          btn.classList.toggle('is-active', isAct);
+          if (isAct) btn.setAttribute('aria-current', 'true');
+          else btn.removeAttribute('aria-current');
+        });
+      });
+
+      dotBtns.forEach((d, i) => {
+        const isAct = i === idx;
+        d.classList.toggle('is-active', isAct);
+        d.setAttribute('aria-selected', isAct ? 'true' : 'false');
+      });
+
+      if (btnPrev) btnPrev.disabled = idx === 0;
+      if (btnNext) btnNext.disabled = idx === TOTAL_SLIDES - 1;
+      if (slideCounter) slideCounter.textContent = `0${idx + 1} / 0${TOTAL_SLIDES}`;
+      if (fallbackSvg) fallbackSvg.innerHTML = FALLBACK_ICONS[idx] || FALLBACK_ICONS[0];
+    }
+
+    function sembunyikanPetunjuk() {
+      if (!hintHidden && gestureHint) {
+        hintHidden = true;
+        gestureHint.classList.add('hidden-hint');
+      }
+    }
+
+    // Fungsi pindah slide VERTIKAL terkontrol & mulus
+    let animScrollRaf = null;
+    function keSlide(idx, customDuration = 540) {
+      const targetIdx = Math.max(0, Math.min(TOTAL_SLIDES - 1, idx));
+      if (targetIdx !== activeSlide) sembunyikanPetunjuk();
+
+      const width = scroller.clientWidth || 1;
+      const dest = targetIdx * width;
+      const start = scroller.scrollLeft;
+      const delta = dest - start;
+
+      syncActiveUI(targetIdx);
+
+      if (Math.abs(delta) < 1) {
+        scroller.scrollLeft = dest;
+        targetProgress = targetIdx;
+        return;
+      }
+
+      if (animScrollRaf) cancelAnimationFrame(animScrollRaf);
+      const startTime = performance.now();
+
+      function step(now) {
+        const raw = Math.min(1, (now - startTime) / customDuration);
+        const eased = 1 - Math.pow(1 - raw, 3);
+        const nextLeft = start + delta * eased;
+        scroller.scrollLeft = nextLeft;
+        targetProgress = Math.max(0, Math.min(TOTAL_SLIDES - 1, nextLeft / width));
+
+        if (raw < 1) {
+          animScrollRaf = requestAnimationFrame(step);
+        } else {
+          scroller.scrollLeft = dest;
+          targetProgress = targetIdx;
+          animScrollRaf = null;
+        }
+      }
+      animScrollRaf = requestAnimationFrame(step);
+    }
+
+    function geserSlide(arah) {
+      keSlide(activeSlide + arah);
+    }
+
+    [...desktopTabs, ...mobileTabs].forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const idx = parseInt(btn.dataset.slideTarget, 10);
+        if (!Number.isNaN(idx)) keSlide(idx);
+      });
+    });
+
+    dotBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const idx = parseInt(btn.dataset.dotTarget, 10);
+        if (!Number.isNaN(idx)) keSlide(idx);
+      });
+    });
+
+    function adaModalTerbuka() {
+      return ['modal-vip', 'modal-gratis', 'legal-modal'].some((id) => {
+        const node = document.getElementById(id);
+        return node && !node.classList.contains('hidden');
+      });
+    }
+
+    // -------------------------------------------------------------------------
+    // KONTROL SWIPE SENTUH TERKALIBRASI (TIDAK TERLALU SENSITIF)
+    // - Deadzone 16px agar tap tombol/link tetap normal & geseran kecil diabaikan
+    // - Tahanan geser (resistance) 0.45 agar gerakan terasa mantap & terkendali
+    // - Ambang pindah slide jelas (>= 22% tinggi layar atau minimal 90px)
+    // - Maksimal berpindah tepat 1 slide per 1 kali swipe
+    // -------------------------------------------------------------------------
+    let touchActive = false;
+    let touchDecided = false;
+    let touchIsHorizontal = false;
+    let touchStartX = 0;
+    let touchStartY = 0;
+    let touchLastX = 0;
+    let touchStartTime = 0;
+    let touchBaseLeft = 0;
+
+    scroller.addEventListener('touchstart', (e) => {
+      if (adaModalTerbuka() || e.touches.length !== 1) return;
+      const t = e.touches[0];
+      touchActive = true;
+      touchDecided = false;
+      touchIsHorizontal = false;
+      touchStartX = t.clientX;
+      touchStartY = t.clientY;
+      touchLastX = t.clientX;
+      touchStartTime = performance.now();
+      touchBaseLeft = activeSlide * (scroller.clientWidth || 1);
+    }, { passive: true });
+
+    scroller.addEventListener('touchmove', (e) => {
+      if (!touchActive || e.touches.length !== 1) return;
+      const t = e.touches[0];
+      const dx = t.clientX - touchStartX;
+      const dy = t.clientY - touchStartY;
+      touchLastX = t.clientX;
+
+      if (!touchDecided) {
+        const dist = Math.hypot(dx, dy);
+        if (dist < 16) return; // Deadzone agar sentuhan ringan tidak memicu swipe
+        touchDecided = true;
+        touchIsHorizontal = Math.abs(dx) > Math.abs(dy) * 1.15;
+        if (touchIsHorizontal && animScrollRaf) {
+          cancelAnimationFrame(animScrollRaf);
+          animScrollRaf = null;
+        }
+      }
+
+      if (!touchIsHorizontal) return;
+      e.preventDefault();
+
+      const w = scroller.clientWidth || 1;
+      const pushingPastStart = activeSlide === 0 && dx > 0;
+      const pushingPastEnd = activeSlide === TOTAL_SLIDES - 1 && dx < 0;
+      const resistance = (pushingPastStart || pushingPastEnd) ? 0.14 : 0.45;
+      const maxPreview = w * 0.42;
+      const resistedDx = Math.max(-maxPreview, Math.min(maxPreview, dx * resistance));
+      const maxScrollLeft = (TOTAL_SLIDES - 1) * w;
+      const nextLeft = Math.max(0, Math.min(maxScrollLeft, touchBaseLeft - resistedDx));
+
+      scroller.scrollLeft = nextLeft;
+      targetProgress = Math.max(0, Math.min(TOTAL_SLIDES - 1, nextLeft / w));
+    }, { passive: false });
+
+    function selesaikanSwipeSentuh() {
+      if (!touchActive) return;
+      const wasHorizontal = touchIsHorizontal;
+      touchActive = false;
+      touchDecided = false;
+      touchIsHorizontal = false;
+
+      if (!wasHorizontal) return;
+
+      const w = scroller.clientWidth || 1;
+      const totalDx = touchLastX - touchStartX;
+      const absDx = Math.abs(totalDx);
+      const elapsedMs = Math.max(1, performance.now() - touchStartTime);
+      const velocity = absDx / elapsedMs; // px per ms
+
+      const distanceThreshold = Math.max(72, w * 0.18);
+      const briskFlick = absDx >= 52 && velocity >= 0.52;
+
+      if (absDx >= distanceThreshold || briskFlick) {
+        const arah = totalDx < 0 ? 1 : -1;
+        const target = Math.max(0, Math.min(TOTAL_SLIDES - 1, activeSlide + arah));
+        keSlide(target, 480);
+      } else {
+        // Kembalikan mulus ke slide semula jika geseran terlalu pendek
+        keSlide(activeSlide, 300);
+      }
+    }
+
+    scroller.addEventListener('touchend', selesaikanSwipeSentuh, { passive: true });
+    scroller.addEventListener('touchcancel', selesaikanSwipeSentuh, { passive: true });
+
+    // -------------------------------------------------------------------------
+    // KONTROL MOUSE WHEEL & TRACKPAD TERKALIBRASI (ANTI LONCAT / TERLALU SENSITIF)
+    // -------------------------------------------------------------------------
+    const appWindow = document.getElementById('app-window');
+    let wheelAccum = 0;
+    let wheelResetTimer = null;
+    let wheelLockUntil = 0;
+
+    appWindow.addEventListener('wheel', (e) => {
+      if (adaModalTerbuka()) return;
+      if (Math.abs(e.deltaY) < 4) return;
+
+      e.preventDefault();
+
+      const now = performance.now();
+      if (now < wheelLockUntil) {
+        wheelAccum = 0;
+        return;
+      }
+
+      // Normalisasi satuan wheel (pixel / line / page)
+      let normDelta = e.deltaY;
+      if (e.deltaMode === 1) normDelta *= 28;
+      else if (e.deltaMode === 2) normDelta *= 300;
+
+      // Reset akumulasi jika arah guliran berbalik
+      if (wheelAccum !== 0 && Math.sign(normDelta) !== Math.sign(wheelAccum)) {
+        wheelAccum = 0;
+      }
+
+      wheelAccum += normDelta;
+
+      clearTimeout(wheelResetTimer);
+      wheelResetTimer = setTimeout(() => {
+        wheelAccum = 0;
+      }, 180);
+
+      // Butuh guliran yang jelas (>= 115px akumulasi) agar tidak terlalu sensitif
+      if (Math.abs(wheelAccum) >= 115) {
+        const arah = wheelAccum > 0 ? 1 : -1;
+        wheelAccum = 0;
+        wheelLockUntil = now + 850;
+        geserSlide(arah);
+      }
+    }, { passive: false });
+
+    // Navigasi keyboard (↑ ↓ PageUp PageDown atau angka 1–4)
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        if (!document.getElementById('legal-modal').classList.contains('hidden')) {
+          tutupModal('legal-modal');
+        } else {
+          tutupModal('modal-vip');
+          tutupModal('modal-gratis');
+        }
+        return;
+      }
+
+      if (adaModalTerbuka()) return;
+      const tag = (document.activeElement && document.activeElement.tagName) || '';
+      if (tag === 'INPUT' || tag === 'TEXTAREA') return;
+
+      if (e.key === 'ArrowDown' || e.key === 'PageDown' || e.key === 'ArrowRight') {
+        e.preventDefault();
+        geserSlide(1);
+      } else if (e.key === 'ArrowUp' || e.key === 'PageUp' || e.key === 'ArrowLeft') {
+        e.preventDefault();
+        geserSlide(-1);
+      } else if (['1', '2', '3', '4'].includes(e.key)) {
+        keSlide(parseInt(e.key, 10) - 1);
+      }
+    });
+
+    // =========================================================================
+    // 2. PELACAKAN KURSOR MAGNETIK (3D & CAHAYA MENGIKUTI KURSOR)
+    // =========================================================================
+    let mouseTargetX = 0;
+    let mouseTargetY = 0;
+    let mouseX = 0;
+    let mouseY = 0;
+    let reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    function updatePointerFromClient(clientX, clientY) {
+      const rect = appWindow.getBoundingClientRect();
+      const nx = ((clientX - rect.left) / (rect.width || 1) - 0.5) * 2;
+      const ny = ((clientY - rect.top) / (rect.height || 1) - 0.5) * 2;
+      mouseTargetX = Math.max(-1.15, Math.min(1.15, nx));
+      mouseTargetY = Math.max(-1.15, Math.min(1.15, ny));
+    }
+
+    window.addEventListener('pointermove', (e) => {
+      updatePointerFromClient(e.clientX, e.clientY);
+    }, { passive: true });
+
+    window.addEventListener('pointerleave', () => {
+      mouseTargetX = 0;
+      mouseTargetY = 0;
+    });
+
+    document.addEventListener('mouseleave', () => {
+      mouseTargetX = 0;
+      mouseTargetY = 0;
+    });
+
+    // =========================================================================
+    // 3. HELPER GEOMETRI 3D (AMAN 100% UNTUK THREE.JS r128)
+    // =========================================================================
+    function createRoundedRectPath(PathClass, w, h, r) {
+      const hw = w / 2;
+      const hh = h / 2;
+      const cr = Math.min(r, hw, hh);
+      const p = new PathClass();
+      p.moveTo(-hw + cr, -hh);
+      p.lineTo(hw - cr, -hh);
+      p.quadraticCurveTo(hw, -hh, hw, -hh + cr);
+      p.lineTo(hw, hh - cr);
+      p.quadraticCurveTo(hw, hh, hw - cr, hh);
+      p.lineTo(-hw + cr, hh);
+      p.quadraticCurveTo(-hw, hh, -hw, hh - cr);
+      p.lineTo(-hw, -hh + cr);
+      p.quadraticCurveTo(-hw, -hh, -hw + cr, -hh);
+      return p;
+    }
+
+    function createRoundedRectShape(w, h, r) {
+      return createRoundedRectPath(THREE.Shape, w, h, r);
+    }
+
+    function extrudeShape(shape, depth, bevelSize = 0.06, bevelThickness = 0.06, bevelSegments = 6, curveSegments = 24) {
+      const geo = new THREE.ExtrudeGeometry(shape, {
+        depth,
+        bevelEnabled: bevelSize > 0,
+        bevelSize,
+        bevelThickness,
+        bevelSegments,
+        curveSegments
+      });
+      geo.translate(0, 0, -depth / 2);
+      return geo;
+    }
+
+    function createCapsulePill(len, radius, mat, axis = 'x') {
+      const grp = new THREE.Group();
+      const bodyLen = Math.max(0.01, len - radius * 2);
+      const cyl = new THREE.Mesh(new THREE.CylinderGeometry(radius, radius, bodyLen, 20), mat);
+      const capGeo = new THREE.SphereGeometry(radius, 18, 14);
+      const c1 = new THREE.Mesh(capGeo, mat);
+      const c2 = new THREE.Mesh(capGeo, mat);
+      c1.position.y = bodyLen / 2;
+      c2.position.y = -bodyLen / 2;
+      grp.add(cyl, c1, c2);
+      if (axis === 'x') grp.rotation.z = Math.PI / 2;
+      else if (axis === 'z') grp.rotation.x = Math.PI / 2;
+      return grp;
+    }
+
+    function createRoundedTriangleShape(triR, roundFrac = 0.24) {
+      const verts = [0, (2 * Math.PI) / 3, (4 * Math.PI) / 3].map((a) => ({
+        x: Math.cos(a) * triR,
+        y: Math.sin(a) * triR
+      }));
+      const s = new THREE.Shape();
+      for (let i = 0; i < 3; i++) {
+        const prev = verts[(i + 2) % 3];
+        const curr = verts[i];
+        const next = verts[(i + 1) % 3];
+        const pInX = curr.x + (prev.x - curr.x) * roundFrac;
+        const pInY = curr.y + (prev.y - curr.y) * roundFrac;
+        const pOutX = curr.x + (next.x - curr.x) * roundFrac;
+        const pOutY = curr.y + (next.y - curr.y) * roundFrac;
+        if (i === 0) s.moveTo(pInX, pInY);
+        else s.lineTo(pInX, pInY);
+        s.quadraticCurveTo(curr.x, curr.y, pOutX, pOutY);
+      }
+      s.closePath();
+      return s;
+    }
+
+    function createDogEarDocShape(w, h, r, fold) {
+      const hw = w / 2;
+      const hh = h / 2;
+      const s = new THREE.Shape();
+      s.moveTo(-hw + r, -hh);
+      s.lineTo(hw - r, -hh);
+      s.quadraticCurveTo(hw, -hh, hw, -hh + r);
+      s.lineTo(hw, hh - fold);
+      s.lineTo(hw - fold, hh);
+      s.lineTo(-hw + r, hh);
+      s.quadraticCurveTo(-hw, hh, -hw, hh - r);
+      s.lineTo(-hw, -hh + r);
+      s.quadraticCurveTo(-hw, -hh, -hw + r, -hh);
+      return s;
+    }
+
+    function createTicketShape(w, h, r, notchR) {
+      const hw = w / 2;
+      const hh = h / 2;
+      const s = new THREE.Shape();
+      s.moveTo(-hw + r, -hh);
+      s.lineTo(hw - r, -hh);
+      s.quadraticCurveTo(hw, -hh, hw, -hh + r);
+      s.lineTo(hw, -notchR);
+      s.absarc(hw, 0, notchR, -Math.PI / 2, Math.PI / 2, true);
+      s.lineTo(hw, hh - r);
+      s.quadraticCurveTo(hw, hh, hw - r, hh);
+      s.lineTo(-hw + r, hh);
+      s.quadraticCurveTo(-hw, hh, -hw, hh - r);
+      s.lineTo(-hw, notchR);
+      s.absarc(-hw, 0, notchR, Math.PI / 2, -Math.PI / 2, true);
+      s.lineTo(-hw, -hh + r);
+      s.quadraticCurveTo(-hw, -hh, -hw + r, -hh);
+      return s;
+    }
+
+    function createStarShape(outerR, innerR, points = 5) {
+      const s = new THREE.Shape();
+      for (let i = 0; i < points * 2; i++) {
+        const ang = Math.PI / 2 + (i * Math.PI) / points;
+        const rad = i % 2 === 0 ? outerR : innerR;
+        const x = Math.cos(ang) * rad;
+        const y = Math.sin(ang) * rad;
+        if (i === 0) s.moveTo(x, y);
+        else s.lineTo(x, y);
+      }
+      s.closePath();
+      return s;
+    }
+
+    function createCrownShape() {
+      const s = new THREE.Shape();
+      s.moveTo(-1.26, -0.78);
+      s.lineTo(1.26, -0.78);
+      s.lineTo(1.48, 0.56);
+      s.quadraticCurveTo(1.12, 0.16, 0.72, -0.02);
+      s.quadraticCurveTo(0.36, 0.36, 0.0, 0.96);
+      s.quadraticCurveTo(-0.36, 0.36, -0.72, -0.02);
+      s.quadraticCurveTo(-1.12, 0.16, -1.48, 0.56);
+      s.closePath();
+      return s;
+    }
+
+    // =========================================================================
+    // 4. MESIN 3D THREE.JS (4 LOGO REPRESENTATIF + CLUSTER ORBITAL BAWAH)
+    // =========================================================================
+    let threeState = null;
+
+    function init3D() {
+      const canvas = document.getElementById('scene3d');
+      const stage = canvas.parentElement;
+
+      if (typeof THREE === 'undefined') {
+        document.getElementById('fallback3d').classList.add('visible');
+        return;
+      }
+
+      let renderer;
+      try {
+        renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
+      } catch (err) {
+        document.getElementById('fallback3d').classList.add('visible');
+        return;
+      }
+
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+      renderer.outputEncoding = THREE.sRGBEncoding;
+      renderer.toneMapping = THREE.ACESFilmicToneMapping;
+      renderer.toneMappingExposure = 1.18;
+
+      const scene = new THREE.Scene();
+      const camera = new THREE.PerspectiveCamera(36, 1, 0.1, 80);
+      camera.position.set(0, 0, 10.6);
+
+      const hemi = new THREE.HemisphereLight(0xffffff, 0x3b24a8, 0.88);
+      scene.add(hemi);
+
+      const keyLight = new THREE.DirectionalLight(0xffffff, 1.32);
+      keyLight.position.set(-4.5, 6.0, 7.2);
+      scene.add(keyLight);
+
+      const cursorLight = new THREE.PointLight(0xffffff, 2.5, 18);
+      cursorLight.position.set(0, 0, 3.8);
+      scene.add(cursorLight);
+
+      const rimLight1 = new THREE.PointLight(PALETTES[0].rim1, 3.4, 24);
+      rimLight1.position.set(3.4, -2.5, 2.8);
+      scene.add(rimLight1);
+
+      const rimLight2 = new THREE.PointLight(PALETTES[0].rim2, 2.2, 22);
+      rimLight2.position.set(-5.8, -2.8, 1.8);
+      scene.add(rimLight2);
+
+      const backLight = new THREE.PointLight(PALETTES[0].bounce, 2.8, 24);
+      backLight.position.set(-0.5, 3.4, -4.6);
+      scene.add(backLight);
+
+      const bodyMat = new THREE.MeshPhysicalMaterial({
+        color: new THREE.Color(PALETTES[0].body),
+        roughness: 0.36,
+        metalness: 0.05,
+        clearcoat: 0.28,
+        clearcoatRoughness: 0.42,
+        emissive: new THREE.Color(PALETTES[0].emissive),
+        emissiveIntensity: 0.1
+      });
+
+      const subMat = new THREE.MeshPhysicalMaterial({
+        color: new THREE.Color(PALETTES[0].sub),
+        roughness: 0.46,
+        metalness: 0.06,
+        clearcoat: 0.18,
+        clearcoatRoughness: 0.5,
+        emissive: new THREE.Color(PALETTES[0].emissive),
+        emissiveIntensity: 0.14
+      });
+
+      const accentMat = new THREE.MeshPhysicalMaterial({
+        color: new THREE.Color(PALETTES[0].rim1),
+        roughness: 0.22,
+        metalness: 0.16,
+        clearcoat: 0.65,
+        clearcoatRoughness: 0.2,
+        emissive: new THREE.Color(PALETTES[0].rim1),
+        emissiveIntensity: 0.28
+      });
+
+      const pearlMat = new THREE.MeshPhysicalMaterial({
+        color: new THREE.Color(PALETTES[0].rim2),
+        roughness: 0.18,
+        metalness: 0.18,
+        clearcoat: 0.85,
+        clearcoatRoughness: 0.14,
+        emissive: new THREE.Color(PALETTES[0].rim1),
+        emissiveIntensity: 0.22
+      });
+
+      const screenMat = new THREE.MeshPhysicalMaterial({
+        color: 0x0c0b22,
+        roughness: 0.14,
+        metalness: 0.35,
+        clearcoat: 0.92,
+        clearcoatRoughness: 0.12,
+        emissive: new THREE.Color(PALETTES[0].emissive),
+        emissiveIntensity: 0.22
+      });
+
+      const mutedLineMat = new THREE.MeshPhysicalMaterial({
+        color: 0x8b93b8,
+        roughness: 0.48,
+        metalness: 0.05
+      });
+
+      const emeraldBadgeMat = new THREE.MeshPhysicalMaterial({
+        color: 0x10b981,
+        roughness: 0.22,
+        metalness: 0.12,
+        clearcoat: 0.68,
+        emissive: 0x059669,
+        emissiveIntensity: 0.28
+      });
+
+      const whiteCrispMat = new THREE.MeshPhysicalMaterial({
+        color: 0xffffff,
+        roughness: 0.24,
+        metalness: 0.02,
+        clearcoat: 0.5,
+        emissive: 0xffffff,
+        emissiveIntensity: 0.1
+      });
+
+      // LOGO 0 — LAMAN TRY OUT (Monitor CAT + Tombol Play + Badge Ceklis)
+      const s0 = new THREE.Group();
+      const s0Center = new THREE.Group();
+      s0Center.position.y = 0.22;
+      s0.add(s0Center);
+
+      const bezelShape = createRoundedRectShape(3.04, 2.12, 0.28);
+      bezelShape.holes.push(createRoundedRectPath(THREE.Path, 2.48, 1.56, 0.15));
+      const bezel = new THREE.Mesh(extrudeShape(bezelShape, 0.22, 0.07, 0.07, 6, 24), bodyMat);
+      s0Center.add(bezel);
+
+      const screenMesh = new THREE.Mesh(
+        extrudeShape(createRoundedRectShape(2.58, 1.66, 0.15), 0.1, 0.02, 0.02, 3, 20),
+        screenMat
+      );
+      screenMesh.position.z = -0.04;
+      s0Center.add(screenMesh);
+
+      [-0.96, -0.78, -0.60].forEach((dx, i) => {
+        const dot = new THREE.Mesh(
+          new THREE.SphereGeometry(0.055, 16, 14),
+          i === 0 ? accentMat : i === 1 ? pearlMat : mutedLineMat
+        );
+        dot.position.set(dx, 0.56, 0.06);
+        s0Center.add(dot);
+      });
+
+      const progTrack = createCapsulePill(1.76, 0.055, mutedLineMat, 'x');
+      progTrack.position.set(0, -0.54, 0.05);
+      s0Center.add(progTrack);
+
+      const progFill = createCapsulePill(1.08, 0.06, accentMat, 'x');
+      progFill.position.set(-0.34, -0.54, 0.065);
+      s0Center.add(progFill);
+
+      const playTri = new THREE.Mesh(
+        extrudeShape(createRoundedTriangleShape(0.54, 0.24), 0.18, 0.055, 0.055, 6, 20),
+        accentMat
+      );
+      playTri.position.set(0.06, 0.04, 0.25);
+      s0Center.add(playTri);
+
+      const playRing = new THREE.Mesh(new THREE.TorusGeometry(0.68, 0.045, 16, 64), pearlMat);
+      playRing.position.set(0, 0.04, 0.14);
+      s0Center.add(playRing);
+
+      const standNeck = new THREE.Mesh(
+        extrudeShape(createRoundedRectShape(0.52, 0.42, 0.08), 0.18, 0.04, 0.04, 4, 14),
+        subMat
+      );
+      standNeck.position.set(0, -1.24, -0.02);
+      s0Center.add(standNeck);
+
+      const standBase = new THREE.Mesh(
+        extrudeShape(createRoundedRectShape(1.56, 0.2, 0.09), 0.56, 0.05, 0.05, 5, 20),
+        bodyMat
+      );
+      standBase.position.set(0, -1.48, 0.08);
+      standBase.rotation.x = 0.08;
+      s0Center.add(standBase);
+
+      const s0Badge = new THREE.Group();
+      const s0BadgeDisc = new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.42, 0.18, 32), emeraldBadgeMat);
+      s0BadgeDisc.rotation.x = Math.PI / 2;
+      s0Badge.add(s0BadgeDisc);
+      const chk1 = createCapsulePill(0.24, 0.05, whiteCrispMat, 'y');
+      chk1.position.set(-0.08, -0.03, 0.11);
+      chk1.rotation.z = 0.72;
+      const chk2 = createCapsulePill(0.4, 0.05, whiteCrispMat, 'y');
+      chk2.position.set(0.08, 0.02, 0.11);
+      chk2.rotation.z = -0.64;
+      s0Badge.add(chk1, chk2);
+      s0Badge.position.set(1.48, 0.96, 0.36);
+      s0Center.add(s0Badge);
+
+      scene.add(s0);
+
+      // LOGO 1 — MATERI & SOAL CETAK (Tumpukan Dokumen PDF + Soal + Pensil 3D)
+      const s1 = new THREE.Group();
+
+      const backSheet = new THREE.Mesh(
+        extrudeShape(createRoundedRectShape(2.04, 2.58, 0.2), 0.1, 0.04, 0.04, 4, 20),
+        subMat
+      );
+      backSheet.position.set(-0.34, 0.16, -0.28);
+      backSheet.rotation.z = 0.14;
+      s1.add(backSheet);
+
+      const docShape = createDogEarDocShape(2.12, 2.68, 0.22, 0.66);
+      const mainSheet = new THREE.Mesh(extrudeShape(docShape, 0.16, 0.055, 0.055, 5, 22), bodyMat);
+      s1.add(mainSheet);
+
+      const flapShape = new THREE.Shape();
+      flapShape.moveTo(0.4, 1.34);
+      flapShape.lineTo(0.4, 0.68);
+      flapShape.lineTo(1.06, 0.68);
+      flapShape.closePath();
+      const flap = new THREE.Mesh(extrudeShape(flapShape, 0.07, 0.03, 0.03, 4, 12), accentMat);
+      flap.position.set(0, 0, 0.12);
+      s1.add(flap);
+
+      const hdrPill = new THREE.Mesh(
+        extrudeShape(createRoundedRectShape(1.02, 0.28, 0.1), 0.08, 0.025, 0.025, 4, 16),
+        accentMat
+      );
+      hdrPill.position.set(-0.24, 0.78, 0.14);
+      s1.add(hdrPill);
+
+      const rowConfigs = [
+        { y: 0.22, w: 1.08, active: false },
+        { y: -0.24, w: 1.12, active: true },
+        { y: -0.70, w: 0.86, active: false }
+      ];
+      rowConfigs.forEach((rc) => {
+        const dotMat = rc.active ? accentMat : mutedLineMat;
+        const bullet = new THREE.Mesh(new THREE.SphereGeometry(0.11, 20, 16), dotMat);
+        bullet.position.set(-0.62, rc.y, 0.14);
+        s1.add(bullet);
+
+        const line = createCapsulePill(rc.w, 0.075, dotMat, 'x');
+        line.position.set(-0.36 + rc.w / 2, rc.y, 0.14);
+        s1.add(line);
+      });
+
+      const pencil = new THREE.Group();
+      const shaft = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.18, 1.44, 6), accentMat);
+      pencil.add(shaft);
+
+      const ferrule = new THREE.Mesh(new THREE.CylinderGeometry(0.188, 0.188, 0.2, 18), whiteCrispMat);
+      ferrule.position.y = 0.82;
+      pencil.add(ferrule);
+
+      const eraserMat = new THREE.MeshPhysicalMaterial({
+        color: 0xf472b6,
+        roughness: 0.55,
+        clearcoat: 0.18,
+        emissive: 0xdb2777,
+        emissiveIntensity: 0.1
+      });
+      const eraserBody = new THREE.Mesh(new THREE.CylinderGeometry(0.174, 0.174, 0.18, 18), eraserMat);
+      eraserBody.position.y = 1.0;
+      const eraserDome = new THREE.Mesh(new THREE.SphereGeometry(0.174, 18, 14), eraserMat);
+      eraserDome.position.y = 1.09;
+      pencil.add(eraserBody, eraserDome);
+
+      const woodMat = new THREE.MeshPhysicalMaterial({ color: 0xfde68a, roughness: 0.6 });
+      const woodCone = new THREE.Mesh(new THREE.ConeGeometry(0.178, 0.42, 6), woodMat);
+      woodCone.position.y = -0.93;
+      woodCone.rotation.x = Math.PI;
+      pencil.add(woodCone);
+
+      const leadMat = new THREE.MeshPhysicalMaterial({ color: 0x1e293b, roughness: 0.35, metalness: 0.35 });
+      const leadCone = new THREE.Mesh(new THREE.ConeGeometry(0.068, 0.16, 6), leadMat);
+      leadCone.position.y = -1.16;
+      leadCone.rotation.x = Math.PI;
+      pencil.add(leadCone);
+
+      pencil.position.set(1.24, -0.22, 0.56);
+      pencil.rotation.set(0.18, 0.25, -0.46);
+      s1.add(pencil);
+
+      scene.add(s1);
+
+      // LOGO 2 — BUKA KODE LANGGANAN / VIP (Mahkota Royal 3D Elevated)
+      const s2 = new THREE.Group();
+      const crownBody = new THREE.Mesh(
+        extrudeShape(createCrownShape(), 0.34, 0.08, 0.08, 6, 26),
+        bodyMat
+      );
+      crownBody.position.y = 0.04;
+      s2.add(crownBody);
+
+      const crownBand = new THREE.Mesh(
+        extrudeShape(createRoundedRectShape(2.68, 0.42, 0.17), 0.44, 0.06, 0.06, 5, 22),
+        accentMat
+      );
+      crownBand.position.set(0, -0.84, 0.04);
+      s2.add(crownBand);
+
+      [-0.78, 0, 0.78].forEach((gx) => {
+        const gem = new THREE.Mesh(new THREE.SphereGeometry(0.135, 22, 18), whiteCrispMat);
+        gem.position.set(gx, -0.84, 0.32);
+        s2.add(gem);
+      });
+
+      const s2Pearls = [];
+      [
+        { p: [-1.48, 0.9, 0.0], r: 0.23 },
+        { p: [0, 1.38, 0.04], r: 0.29 },
+        { p: [1.48, 0.9, 0.0], r: 0.23 }
+      ].forEach((item) => {
+        const pearl = new THREE.Mesh(new THREE.SphereGeometry(item.r, 26, 22), pearlMat);
+        pearl.position.set(item.p[0], item.p[1], item.p[2]);
+        s2.add(pearl);
+        s2Pearls.push({ mesh: pearl, baseY: item.p[1] });
+      });
+
+      const crownHalo = new THREE.Mesh(new THREE.TorusGeometry(1.78, 0.045, 16, 80), pearlMat);
+      crownHalo.position.set(0, 0.08, -0.58);
+      crownHalo.rotation.set(0.32, -0.24, 0);
+      s2.add(crownHalo);
+
+      scene.add(s2);
+
+      // LOGO 3 — KLAIM TOKEN GRATIS (Tiket Kupon Berlekuk + Koin Bintang 3D)
+      const s3 = new THREE.Group();
+      const s3TicketGroup = new THREE.Group();
+      s3TicketGroup.rotation.z = -0.14;
+      s3.add(s3TicketGroup);
+
+      const ticketGeo = extrudeShape(createTicketShape(3.26, 1.88, 0.26, 0.33), 0.22, 0.075, 0.075, 6, 28);
+      const ticketBody = new THREE.Mesh(ticketGeo, bodyMat);
+      s3TicketGroup.add(ticketBody);
+
+      [-0.60, -0.30, 0.0, 0.30, 0.60].forEach((py) => {
+        const slot = createCapsulePill(0.16, 0.055, screenMat, 'y');
+        slot.position.set(0.68, py, 0.16);
+        const slotBack = createCapsulePill(0.16, 0.055, screenMat, 'y');
+        slotBack.position.set(0.68, py, -0.16);
+        s3TicketGroup.add(slot, slotBack);
+      });
+
+      [
+        { y: 0.30, w: 0.44 },
+        { y: 0.0, w: 0.34 },
+        { y: -0.30, w: 0.44 }
+      ].forEach((st) => {
+        const line = createCapsulePill(st.w, 0.06, accentMat, 'x');
+        line.position.set(1.06, st.y, 0.16);
+        s3TicketGroup.add(line);
+      });
+
+      const starGeo = extrudeShape(createStarShape(0.42, 0.19, 5), 0.14, 0.04, 0.04, 4, 14);
+      [1, -1].forEach((side) => {
+        const disc = new THREE.Mesh(new THREE.CylinderGeometry(0.56, 0.56, 0.08, 36), screenMat);
+        disc.rotation.x = Math.PI / 2;
+        disc.position.set(-0.36, 0, side * 0.15);
+        s3TicketGroup.add(disc);
+
+        const coinRing = new THREE.Mesh(new THREE.TorusGeometry(0.58, 0.085, 20, 64), accentMat);
+        coinRing.position.set(-0.36, 0, side * 0.19);
+        s3TicketGroup.add(coinRing);
+
+        const starMesh = new THREE.Mesh(starGeo, side > 0 ? pearlMat : accentMat);
+        starMesh.position.set(-0.36, -0.02, side * 0.24);
+        s3TicketGroup.add(starMesh);
+      });
+
+      const sparkGeo = new THREE.OctahedronGeometry(0.18, 0);
+      const spark1 = new THREE.Mesh(sparkGeo, accentMat);
+      spark1.position.set(-1.58, 1.12, 0.54);
+      spark1.scale.set(0.75, 1.28, 0.75);
+      const spark2 = new THREE.Mesh(sparkGeo, pearlMat);
+      spark2.position.set(1.52, -1.04, 0.48);
+      spark2.scale.set(0.65, 1.05, 0.65);
+      s3.add(spark1, spark2);
+
+      scene.add(s3);
+
+      const sculptures = [s0, s1, s2, s3];
+
+      // ORBITAL GYRO CRYSTAL CLUSTER (kanan bawah)
+      const cornerCluster = new THREE.Group();
+
+      const crystalCore = new THREE.Mesh(new THREE.OctahedronGeometry(0.54, 0), accentMat);
+      crystalCore.scale.set(0.92, 1.24, 0.92);
+      cornerCluster.add(crystalCore);
+
+      const outerGyro = new THREE.Mesh(new THREE.TorusGeometry(1.18, 0.075, 22, 92), bodyMat);
+      outerGyro.rotation.set(1.12, 0.36, 0.2);
+      cornerCluster.add(outerGyro);
+
+      const innerGyro = new THREE.Mesh(new THREE.TorusGeometry(0.88, 0.048, 18, 84), pearlMat);
+      innerGyro.rotation.set(0.45, 1.24, -0.3);
+      cornerCluster.add(innerGyro);
+
+      const sat1 = new THREE.Mesh(new THREE.SphereGeometry(0.13, 20, 16), whiteCrispMat);
+      sat1.position.set(1.18, 0, 0);
+      outerGyro.add(sat1);
+
+      const sat2 = new THREE.Mesh(new THREE.SphereGeometry(0.1, 18, 14), accentMat);
+      sat2.position.set(-0.88, 0, 0);
+      innerGyro.add(sat2);
+
+      const sat3 = new THREE.Mesh(new THREE.SphereGeometry(0.085, 16, 14), pearlMat);
+      sat3.position.set(0, 1.18, 0);
+      outerGyro.add(sat3);
+
+      scene.add(cornerCluster);
+
+      let layout = { isMobile: false, heroX: -2.4, heroY: -0.04, heroScale: 1.0, cornerX: 3.6, cornerY: -2.45, cornerScale: 0.92 };
+
+      function handleResize() {
+        const w = stage.clientWidth || 1;
+        const h = stage.clientHeight || 1;
+        renderer.setSize(w, h, false);
+        camera.aspect = w / h;
+        camera.updateProjectionMatrix();
+
+        const isMobile = w < 768;
+        const aspect = w / h;
+        const halfH = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) * camera.position.z;
+        const halfW = halfH * aspect;
+
+        if (isMobile) {
+          layout = {
+            isMobile: true,
+            heroX: 0,
+            heroY: 1.32,
+            heroScale: Math.min(0.86, Math.max(0.62, aspect * 1.14)),
+            cornerX: halfW * 0.88,
+            cornerY: -halfH * 0.86,
+            cornerScale: 0.56
+          };
+        } else {
+          layout = {
+            isMobile: false,
+            heroX: -halfW * 0.44,
+            heroY: -0.04,
+            heroScale: Math.min(1.06, Math.max(0.76, halfW * 0.19)),
+            cornerX: halfW * 0.82,
+            cornerY: -halfH * 0.78,
+            cornerScale: Math.min(0.98, Math.max(0.7, halfW * 0.155))
+          };
+        }
+
+        updateNavIndicator(desktopTabs, indicatorDesktop, currentProgress);
+        updateNavIndicator(mobileTabs, indicatorMobile, currentProgress);
+      }
+
+      handleResize();
+      window.addEventListener('resize', () => {
+        const w = scroller.clientWidth || 1;
+        scroller.scrollLeft = activeSlide * w;
+        targetProgress = activeSlide;
+        handleResize();
+      });
+
+      const tmpRim1 = new THREE.Color();
+      const tmpRim2 = new THREE.Color();
+      const tmpBounce = new THREE.Color();
+      const tmpBody = new THREE.Color();
+      const tmpSub = new THREE.Color();
+      const tmpEmissive = new THREE.Color();
+      const colA = new THREE.Color();
+      const colB = new THREE.Color();
+
+      threeState = {
+        renderer, scene, camera,
+        update(p, t) {
+          const clamped = Math.max(0, Math.min(TOTAL_SLIDES - 1, p));
+          const i0 = Math.floor(clamped);
+          const i1 = Math.min(TOTAL_SLIDES - 1, i0 + 1);
+          const f = clamped - i0;
+          const pa = PALETTES[i0];
+          const pb = PALETTES[i1];
+
+          colA.setHex(pa.rim1); colB.setHex(pb.rim1); tmpRim1.lerpColors(colA, colB, f);
+          colA.setHex(pa.rim2); colB.setHex(pb.rim2); tmpRim2.lerpColors(colA, colB, f);
+          colA.setHex(pa.bounce); colB.setHex(pb.bounce); tmpBounce.lerpColors(colA, colB, f);
+          colA.setHex(pa.body); colB.setHex(pb.body); tmpBody.lerpColors(colA, colB, f);
+          colA.setHex(pa.sub); colB.setHex(pb.sub); tmpSub.lerpColors(colA, colB, f);
+          colA.setHex(pa.emissive); colB.setHex(pb.emissive); tmpEmissive.lerpColors(colA, colB, f);
+
+          rimLight1.color.copy(tmpRim1);
+          rimLight2.color.copy(tmpRim2);
+          backLight.color.copy(tmpBounce);
+          bodyMat.color.copy(tmpBody);
+          bodyMat.emissive.copy(tmpEmissive);
+          subMat.color.copy(tmpSub);
+          subMat.emissive.copy(tmpEmissive);
+          accentMat.color.copy(tmpRim1);
+          accentMat.emissive.copy(tmpRim1);
+          pearlMat.color.copy(tmpRim2);
+          pearlMat.emissive.copy(tmpRim1);
+          screenMat.emissive.copy(tmpEmissive);
+
+          mouseX += (mouseTargetX - mouseX) * 0.1;
+          mouseY += (mouseTargetY - mouseY) * 0.1;
+
+          cursorLight.color.copy(tmpRim2);
+          cursorLight.position.set(mouseX * 4.8, -mouseY * 3.1, 3.6);
+
+          rootStyle.setProperty('--aura-x', `${(layout.isMobile ? 50 : 26) + mouseX * 14}%`);
+          rootStyle.setProperty('--aura-y', `${(layout.isMobile ? 24 : 50) + mouseY * 14}%`);
+
+          const bob = reduceMotion ? 0 : Math.sin(t * 1.35) * 0.085;
+          const vTravel = layout.isMobile ? 4.4 : 4.9;
+
+          if (!reduceMotion) {
+            pencil.position.y = -0.22 + Math.sin(t * 1.9) * 0.09;
+            s0Badge.position.y = 0.96 + Math.cos(t * 1.7) * 0.06;
+            s2Pearls.forEach((o, i) => {
+              o.mesh.position.y = o.baseY + Math.sin(t * 1.8 + i * 1.1) * 0.055;
+            });
+            spark1.rotation.y = t * 1.4;
+            spark2.rotation.y = -t * 1.6;
+          }
+
+          sculptures.forEach((grp, idx) => {
+            const d = idx - p;
+            const ad = Math.abs(d);
+            if (ad > 1.25) {
+              grp.visible = false;
+              return;
+            }
+            grp.visible = true;
+
+            const easeWeight = Math.max(0, 1 - ad * 0.9);
+            const smoothScale = easeWeight * easeWeight * (3 - 2 * easeWeight);
+            const sc = Math.max(0.001, layout.heroScale * smoothScale);
+            grp.scale.set(sc, sc, sc);
+
+            const magX = mouseX * (layout.isMobile ? 0.22 : 0.56);
+            const magY = -mouseY * (layout.isMobile ? 0.16 : 0.36);
+
+            const arcX = layout.heroX + magX + Math.sin(d * 1.2) * 0.35;
+            const arcY = layout.heroY + magY + bob * (1 - ad * 0.5) - d * vTravel;
+            const arcZ = -ad * 3.8 + (1 - ad) * 0.22;
+            grp.position.set(arcX, arcY, arcZ);
+
+            const idleYaw = reduceMotion ? 0 : Math.sin(t * 0.72 + idx * 1.3) * 0.11;
+            grp.rotation.y = 0.12 + idleYaw + mouseX * 0.58 + d * 0.48;
+            grp.rotation.x = 0.04 + mouseY * 0.36 + d * 0.62;
+            grp.rotation.z = -mouseX * 0.11;
+          });
+
+          const clusterSpin = reduceMotion ? 0 : t;
+          crystalCore.rotation.y = clusterSpin * 0.65 + mouseX * 0.9;
+          crystalCore.rotation.x = clusterSpin * 0.38 + mouseY * 0.7;
+
+          outerGyro.rotation.z = clusterSpin * 0.42 + p * 0.9 - mouseX * 0.35;
+          outerGyro.rotation.x = 1.12 + mouseY * 0.45 + Math.sin(p * 1.2) * 0.25;
+
+          innerGyro.rotation.y = 1.24 - clusterSpin * 0.62 + p * 1.1 + mouseX * 0.48;
+          innerGyro.rotation.x = 0.45 + mouseY * 0.38;
+
+          cornerCluster.position.set(
+            layout.cornerX + mouseX * (layout.isMobile ? 0.16 : 0.38),
+            layout.cornerY - mouseY * (layout.isMobile ? 0.12 : 0.26) + (reduceMotion ? 0 : Math.sin(t * 1.1) * 0.07),
+            0.75
+          );
+          cornerCluster.scale.setScalar(layout.cornerScale);
+
+          camera.position.x = mouseX * 0.36;
+          camera.position.y = -mouseY * 0.24;
+          camera.lookAt(0, 0, 0);
+
+          renderer.render(scene, camera);
+        }
+      };
+    }
+
+    // Loop animasi utama
+    let pageVisible = true;
+    document.addEventListener('visibilitychange', () => {
+      pageVisible = !document.hidden;
+    });
+
+    let lastClock = performance.now();
+    let elapsed = 0;
+
+    function mainLoop(now) {
+      requestAnimationFrame(mainLoop);
+      if (!pageVisible) {
+        lastClock = now;
+        return;
+      }
+
+      const dt = Math.min(0.05, (now - lastClock) / 1000);
+      lastClock = now;
+      elapsed += dt;
+
+      currentProgress += (targetProgress - currentProgress) * Math.min(1, dt * 11);
+      if (Math.abs(targetProgress - currentProgress) < 0.0005) {
+        currentProgress = targetProgress;
+      }
+
+      updateThemeColors(currentProgress);
+      updateNavIndicator(desktopTabs, indicatorDesktop, currentProgress);
+      updateNavIndicator(mobileTabs, indicatorMobile, currentProgress);
+
+      if (threeState) {
+        threeState.update(currentProgress, elapsed);
+      } else if (fallbackBadge) {
+        mouseX += (mouseTargetX - mouseX) * 0.1;
+        mouseY += (mouseTargetY - mouseY) * 0.1;
+        fallbackBadge.style.transform = `translate3d(${mouseX * 26}px, ${-mouseY * 18}px, 0) rotateY(${mouseX * 24}deg) rotateX(${-mouseY * 18}deg)`;
+      }
+    }
+
+    // =========================================================================
+    // 5. KONTROL MODAL UNIVERSAL
+    // =========================================================================
+    function bukaModal(id) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.classList.remove('hidden');
+      el.classList.add('flex');
+
+      if (id === 'modal-vip') {
+        const inputVip = document.getElementById('input-kode-vip');
+        if (inputVip && !inputVip.value) {
+          setTimeout(() => inputVip.focus(), 140);
+        }
+      }
+    }
+
+    function tutupModal(id) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.classList.add('hidden');
+      el.classList.remove('flex');
+    }
+
+    function tutupModalBackdrop(e, id) {
+      if (e.target.id === id) tutupModal(id);
+    }
+
+    function pindahKeLangganan() {
+      tutupModal('modal-gratis');
+      keSlide(2);
+      bukaModal('modal-vip');
+    }
+
+    // =========================================================================
+    // 6. MODAL KEBIJAKAN PRIVASI & SYARAT KETENTUAN
+    // =========================================================================
+    const KONTEN_LEGAL = {
+      privasi: {
+        judul: 'Kebijakan Privasi — SiapCPNS by Pak Fahri',
+        isi: `
+          <p><strong class="text-white">1. Data yang Dikumpulkan</strong><br>
+          Melalui formulir klaim token uji coba di <strong class="text-white">pakfahri.my.id</strong>, kami hanya mengumpulkan data yang Anda kirimkan secara sukarela berupa <em>Nama Lengkap</em>, <em>Username Instagram</em>, dan <em>Instansi yang Dituju</em>.</p>
+          <p><strong class="text-white">2. Tujuan Penggunaan Data</strong><br>
+          Data digunakan semata-mata untuk pencatatan peserta uji coba simulasi CAT, menampilkan kode token akses ujian, serta evaluasi pengembangan materi latihan.</p>
+          <p><strong class="text-white">3. Kerahasiaan &amp; Pihak Ketiga</strong><br>
+          Kami tidak menjual, menyewakan, atau membagikan data pribadi Anda kepada pihak ketiga mana pun. Untuk transaksi produk berbayar, proses pembayaran ditangani langsung oleh penyedia layanan checkout (Lynk.id) sesuai kebijakan privasi masing-masing.</p>
+          <p><strong class="text-white">4. Penyimpanan Lokal (Browser)</strong><br>
+          Situs ini menggunakan <em>localStorage</em> di perangkat Anda agar nama peserta atau kode langganan tetap tersimpan sehingga Anda tidak perlu menginput ulang saat membuka kembali halaman ini.</p>
+          <p><strong class="text-white">5. Permintaan Penghapusan Data</strong><br>
+          Anda dapat meminta penghapusan data pendaftaran kapan saja dengan menghubungi pengelola (Pak Fahri — Provinsi Kepulauan Bangka Belitung) melalui WhatsApp di <strong class="text-white">0822-9968-7779</strong>.</p>
+        `
+      },
+      syarat: {
+        judul: 'Syarat & Ketentuan Layanan',
+        isi: `
+          <p><strong class="text-white">1. Status Layanan Independen</strong><br>
+          SiapCPNS by Pak Fahri (<strong class="text-white">pakfahri.my.id</strong>) adalah platform bimbingan belajar dan simulasi ujian mandiri. Kami bukan situs resmi pemerintah dan tidak berafiliasi dengan BKN, KemenPANRB, maupun instansi pemerintah mana pun.</p>
+          <p><strong class="text-white">2. Sifat Materi &amp; Hasil Ujian</strong><br>
+          Seluruh soal, pembahasan, dan skor simulasi disusun sebagai sarana latihan belajar mandiri. Skor pada simulasi ini merupakan bahan evaluasi belajar dan tidak menjamin hasil kelulusan pada seleksi resmi pemerintah.</p>
+          <p><strong class="text-white">3. Akses Token &amp; Langganan</strong><br>
+          Kode token langganan dan materi digital diperuntukkan bagi penggunaan pribadi peserta terdaftar. Dilarang menyebarluaskan kode langganan atau memperjualbelikan ulang materi tanpa izin tertulis dari pengelola.</p>
+          <p><strong class="text-white">4. Transaksi Produk Berbayar</strong><br>
+          Harga produk tercantum secara transparan pada halaman katalog. Pembayaran diproses melalui mitra checkout resmi (Lynk.id). Karena sifat produk digital yang langsung dapat diakses setelah pembayaran terverifikasi, mohon pastikan rincian produk sebelum menyelesaikan transaksi.</p>
+          <p><strong class="text-white">5. Layanan Bantuan</strong><br>
+          Apabila terdapat kendala teknis pada token, rekapan langganan, atau tautan materi, silakan hubungi WhatsApp Admin di <strong class="text-white">0822-9968-7779</strong>.</p>
+        `
+      }
+    };
+
+    function bukaModalLegal(jenis) {
+      const data = KONTEN_LEGAL[jenis];
+      if (!data) return;
+      document.getElementById('lm-title').textContent = data.judul;
+      document.getElementById('lm-body').innerHTML = data.isi;
+      bukaModal('legal-modal');
+    }
+
+    function salinKeClipboard(teks) {
+      if (navigator.clipboard && window.isSecureContext) {
+        return navigator.clipboard.writeText(teks);
+      }
+      return new Promise((resolve, reject) => {
+        const ta = document.createElement('textarea');
+        ta.value = teks;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.focus();
+        ta.select();
+        try {
+          document.execCommand('copy');
+          resolve();
+        } catch (err) {
+          reject(err);
+        } finally {
+          document.body.removeChild(ta);
+        }
+      });
+    }
+
+    // =========================================================================
+    // 7. SISTEM FORMULIR KLAIM TOKEN GRATIS (GOOGLE FORMS + token.txt)
+    // =========================================================================
+    const form = document.getElementById('gform');
+    const submitBtn = document.getElementById('submit-btn');
+    const formContainer = document.getElementById('form-container');
+    const successContainer = document.getElementById('success-container');
+    const tokenDisplay = document.getElementById('token-display');
+    const pesertaNama = document.getElementById('peserta-nama');
+    const igInput = document.getElementById('ig');
+
+    igInput.addEventListener('input', function () {
+      this.value = this.value.replace(/^@+/, '');
+    });
+
+    function setStatusKartuGratis(aktif) {
+      const badge = document.getElementById('badge-gratis-card');
+      const dotDesktop = document.getElementById('dot-gratis-desktop');
+      const dotMobile = document.getElementById('dot-gratis-mobile');
+      const ctaText = document.getElementById('cta-gratis-card');
+
+      if (aktif) {
+        badge.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> ✓ Token Siap';
+        badge.classList.add('is-ready');
+        dotDesktop.classList.add('show');
+        dotMobile.classList.add('show');
+        ctaText.textContent = 'Lihat Token Anda';
+      } else {
+        badge.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-fuchsia-300"></span> Gratis 1 Paket • 04 / 04';
+        badge.classList.remove('is-ready');
+        dotDesktop.classList.remove('show');
+        dotMobile.classList.remove('show');
+        ctaText.textContent = 'Ambil Token Uji Coba';
+      }
+    }
+
+    async function ambilToken() {
+      tokenDisplay.textContent = 'Memuat...';
+      try {
+        const response = await fetch('token.txt?v=' + new Date().getTime());
+        if (!response.ok) throw new Error('Gagal membaca file token');
+        const text = await response.text();
+        tokenDisplay.textContent = text.trim() || 'TOKEN-KOSONG';
+      } catch (err) {
+        tokenDisplay.textContent = 'GAGAL MEMUAT';
+      }
+    }
+
+    function tampilkanSukses(nama) {
+      pesertaNama.textContent = nama || 'Peserta';
+      ambilToken();
+      formContainer.classList.add('hidden');
+      successContainer.classList.remove('hidden');
+      setStatusKartuGratis(true);
+    }
+
+    form.addEventListener('submit', function () {
+      const namaVal = document.getElementById('nama').value.trim();
+      submitBtn.disabled = true;
+      submitBtn.innerHTML = 'Memproses Token...';
+
+      localStorage.setItem('siapcpns_claimed_name', namaVal);
+
+      setTimeout(() => {
+        tampilkanSukses(namaVal);
+        submitBtn.disabled = false;
+        submitBtn.innerHTML = '<span>Tampilkan Token Uji Coba</span><span aria-hidden="true">→</span>';
+      }, 800);
+    });
+
+    function resetForm() {
+      localStorage.removeItem('siapcpns_claimed_name');
+      form.reset();
+      successContainer.classList.add('hidden');
+      formContainer.classList.remove('hidden');
+      setStatusKartuGratis(false);
+    }
+
+    function salinToken() {
+      const kode = tokenDisplay.textContent;
+      if (kode === 'Memuat...' || kode === 'GAGAL MEMUAT') return;
+
+      salinKeClipboard(kode).then(() => {
+        const copyBtn = document.getElementById('copy-btn');
+        copyBtn.textContent = '✓ Token Disalin!';
+        copyBtn.classList.add('!bg-emerald-500/30', '!border-emerald-400/50', '!text-emerald-200');
+        setTimeout(() => {
+          copyBtn.textContent = 'Salin Kode Token';
+          copyBtn.classList.remove('!bg-emerald-500/30', '!border-emerald-400/50', '!text-emerald-200');
+        }, 2500);
+      });
+    }
+
+    // =========================================================================
+    // 8. SISTEM LANGGANAN (VALIDASI vip/[KODE].txt + BACA rekap-master-883910.txt)
+    // =========================================================================
+    const FILE_REKAP_MASTER = 'rekap-master-883910.txt';
+
+    function setStatusKartuVip(aktif) {
+      const badge = document.getElementById('badge-vip-card');
+      const dotDesktop = document.getElementById('dot-vip-desktop');
+      const dotMobile = document.getElementById('dot-vip-mobile');
+      const ctaText = document.getElementById('cta-vip-card');
+      const promoBox = document.getElementById('vip-promo-box');
+      const daftarLink = document.getElementById('vip-daftar-link');
+
+      if (aktif) {
+        badge.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> ✓ Member Aktif';
+        badge.classList.add('is-ready');
+        dotDesktop.classList.add('show');
+        dotMobile.classList.add('show');
+        ctaText.textContent = 'Lihat Rekap Token';
+        if (promoBox) promoBox.classList.add('hidden');
+        if (daftarLink) daftarLink.classList.add('hidden');
+      } else {
+        badge.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-amber-300"></span> Member • Rp25rb';
+        badge.classList.remove('is-ready');
+        dotDesktop.classList.remove('show');
+        dotMobile.classList.remove('show');
+        ctaText.textContent = 'Masukkan Kode VIP';
+        if (promoBox) promoBox.classList.remove('hidden');
+        if (daftarLink) daftarLink.classList.remove('hidden');
+      }
+    }
+
+    document.getElementById('input-kode-vip').addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        cekKodeLangganan();
+      }
+    });
+
+    async function cekKodeLangganan(kodeTersimpan = null) {
+      const inputEl = document.getElementById('input-kode-vip');
+      const btnEl = document.getElementById('btn-cek-vip');
+      const errorEl = document.getElementById('vip-error');
+      const resultEl = document.getElementById('vip-result');
+      const listEl = document.getElementById('vip-token-list');
+
+      const rawKode = (kodeTersimpan || inputEl.value).trim().toUpperCase();
+      const kodeAman = rawKode.replace(/[^A-Z0-9-_]/g, '');
+
+      if (!kodeAman) return;
+
+      errorEl.classList.add('hidden');
+      btnEl.disabled = true;
+      btnEl.textContent = '...';
+
+      try {
+        const cacheBuster = '?v=' + new Date().getTime();
+
+        const resValidasi = await fetch(`vip/${kodeAman}.txt${cacheBuster}`);
+        if (!resValidasi.ok) throw new Error('Kode tidak ditemukan');
+
+        const statusMember = (await resValidasi.text()).trim().toUpperCase();
+        if (statusMember !== 'AKTIF') throw new Error('Kode tidak aktif');
+
+        const resRekap = await fetch(`${FILE_REKAP_MASTER}${cacheBuster}`);
+        if (!resRekap.ok) throw new Error('Gagal memuat rekapan token');
+
+        const textToken = await resRekap.text();
+
+        localStorage.setItem('siapcpns_vip_code', kodeAman);
+        inputEl.value = kodeAman;
+
+        const barisToken = textToken
+          .split(/\r?\n/)
+          .map((b) => b.trim())
+          .filter((b) => b.length > 0);
+
+        listEl.innerHTML = '';
+        if (barisToken.length === 0) {
+          listEl.innerHTML = '<div class="text-xs text-slate-400">Belum ada rekapan token tersedia.</div>';
+        } else {
+          barisToken.forEach((item) => {
+            let label = '';
+            let kodeSaja = item;
+            if (item.includes(':')) {
+              const parts = item.split(':');
+              label = parts[0].trim();
+              kodeSaja = parts.slice(1).join(':').trim();
+            }
+
+            const row = document.createElement('div');
+            row.className = 'flex items-center justify-between modal-glass-card px-3.5 py-2.5 rounded-2xl gap-2';
+
+            const infoWrap = document.createElement('div');
+            infoWrap.className = 'min-w-0';
+
+            if (label) {
+              const labelEl = document.createElement('div');
+              labelEl.className = 'text-[10px] text-slate-400 font-semibold';
+              labelEl.textContent = label;
+              infoWrap.appendChild(labelEl);
+            }
+
+            const codeEl = document.createElement('div');
+            codeEl.className = 'text-xs sm:text-sm font-mono font-extrabold modal-accent-text truncate';
+            codeEl.textContent = kodeSaja;
+            infoWrap.appendChild(codeEl);
+
+            const copyBtn = document.createElement('button');
+            copyBtn.type = 'button';
+            copyBtn.className = 'modal-ghost-btn text-[11px] font-bold px-3 py-1.5 rounded-full shrink-0';
+            copyBtn.textContent = 'Salin';
+            copyBtn.addEventListener('click', () => salinTokenVip(copyBtn, kodeSaja));
+
+            row.appendChild(infoWrap);
+            row.appendChild(copyBtn);
+            listEl.appendChild(row);
+          });
+        }
+
+        resultEl.classList.remove('hidden');
+        setStatusKartuVip(true);
+      } catch (err) {
+        localStorage.removeItem('siapcpns_vip_code');
+        resultEl.classList.add('hidden');
+        setStatusKartuVip(false);
+        if (!kodeTersimpan) {
+          errorEl.classList.remove('hidden');
+        }
+      } finally {
+        btnEl.disabled = false;
+        btnEl.textContent = 'Buka';
+      }
+    }
+
+    function salinTokenVip(btn, kode) {
+      salinKeClipboard(kode).then(() => {
+        const teksAsli = btn.textContent;
+        btn.textContent = '✓ Disalin';
+        btn.classList.add('!bg-emerald-500/30', '!border-emerald-400/50', '!text-emerald-200');
+        setTimeout(() => {
+          btn.textContent = teksAsli;
+          btn.classList.remove('!bg-emerald-500/30', '!border-emerald-400/50', '!text-emerald-200');
+        }, 2000);
+      });
+    }
+
+    function keluarVip() {
+      localStorage.removeItem('siapcpns_vip_code');
+      document.getElementById('input-kode-vip').value = '';
+      document.getElementById('vip-result').classList.add('hidden');
+      setStatusKartuVip(false);
+    }
+
+    // =========================================================================
+    // 9. INISIALISASI SAAT HALAMAN DIMUAT
+    // =========================================================================
+    window.addEventListener('DOMContentLoaded', () => {
+      syncActiveUI(0);
+      updateThemeColors(0);
+      updateNavIndicator(desktopTabs, indicatorDesktop, 0);
+      updateNavIndicator(mobileTabs, indicatorMobile, 0);
+
+      if (typeof THREE !== 'undefined') {
+        init3D();
+      } else {
+        window.addEventListener('load', init3D);
+      }
+
+      requestAnimationFrame(mainLoop);
+
+      const savedName = localStorage.getItem('siapcpns_claimed_name');
+      if (savedName) {
+        tampilkanSukses(savedName);
+      }
+
+      const savedVip = localStorage.getItem('siapcpns_vip_code');
+      if (savedVip) {
+        cekKodeLangganan(savedVip);
+      }
+    });
+  </script>
+
+</body>
+</html>
