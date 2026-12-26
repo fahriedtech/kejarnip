@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Daftar Hadir Mini Class Bimbel pakfahri.my.id</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}
+body{min-height:100dvh;display:grid;place-items:center;padding:16px;font-family:'Plus Jakarta Sans',sans-serif;color:#fff;background:linear-gradient(135deg,#6A67F4,#8683F9 55%,#C6C5FC)}
+main{width:100%;max-width:400px;padding:28px 22px;border-radius:28px;background:radial-gradient(circle at 20% 0,#24234d,#09090E 60%);box-shadow:0 24px 60px -12px #0f0e2da6}
+h1{font-size:24px;line-height:1.25}
+p{font-size:13px;color:#b9b8d6;margin-top:6px}
+label,legend{display:block;font-size:13px;font-weight:500;margin:18px 0 6px}
+input,select{width:100%;padding:12px 14px;font:inherit;font-size:16px;color:#fff;background:#14141f;border:1px solid #9d9bff47;border-radius:14px}
+input:focus,select:focus{outline:2px solid #9D9BFF}
+fieldset{border:0;padding:0}
+.pills{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.pills label{margin:0;position:relative}
+.pills input{position:absolute;opacity:0}
+.pills span{display:block;text-align:center;padding:11px;border:1px solid #ffffff1f;border-radius:14px}
+.pills input:checked+span{background:#C5C3FD;color:#09090E;font-weight:700}
+.pills input:focus-visible+span{outline:2px solid #fff}
+button{width:100%;margin-top:24px;padding:14px;border:0;border-radius:99px;font:inherit;font-weight:700;color:#09090E;background:linear-gradient(95deg,#8B87FA,#F4F3FF);cursor:pointer}
+dialog{margin:auto;width:min(320px,90vw);padding:22px;text-align:center;color:#fff;background:#14141f;border:1px solid #9d9bff47;border-radius:22px}
+dialog::backdrop{background:#000b}
+dialog button{margin-top:14px}
+#batal,#tutup{background:none;color:#fff;border:1px solid #ffffff40}
+#tutup{margin-top:10px}
+#ok{text-align:center;margin-top:20px}
+#ok p{color:#BCECE0;font-size:15px}
+#ok a{display:block;margin-top:18px;padding:14px;border-radius:99px;background:#BCECE0;color:#09090E;font-weight:700;text-decoration:none}
+</style>
+</head>
+<body>
+<main>
+<h1>Daftar Hadir Mini Class Bimbel pakfahri.my.id</h1>
+
+<form id="f" method="POST" target="gform" action="https://docs.google.com/forms/d/e/1FAIpQLSdX87SkPQoqc-hJz7yEl4flp-dbuCPcN_e7bQts5Pgh7gS75Q/formResponse">
+  <label for="nama">Nama</label>
+  <input id="nama" name="entry.1833898611" required autocomplete="name">
+
+  <label for="kab">Asal Kabupaten/Kota</label>
+  <input id="kab" name="entry.189387982" required>
+
+  <label for="kelas">Mini Class</label>
+  <!-- Samakan persis dengan opsi di Google Form -->
+  <select id="kelas" name="entry.1150452476" required>
+    <option value="">Pilih</option>
+    <option>CPNS</option>
+    <option>PPPK</option>
+    <option>Kedinasan</option>
+    <option>SNBT</option>
+    <option>TKA</option>
+  </select>
+
+  <fieldset>
+    <legend>Keterangan</legend>
+    <div class="pills">
+      <label><input type="radio" name="entry.890622886" value="Hadir" required><span>Hadir</span></label>
+      <label><input type="radio" name="entry.890622886" value="Tidak hadir"><span>Tidak hadir</span></label>
+    </div>
+  </fieldset>
+
+  <label for="paket">Minat Paket Persiapan yang mana</label>
+  <select id="paket" name="entry.2145001599" required>
+    <option value="">Pilih</option>
+    <option>per 1 pertemuan</option>
+    <option>Bundling 4 kali pertemuan</option>
+    <option>Bundling 8 kali pertemuan</option>
+  </select>
+
+  <label for="wa">Nomor WA yang bisa dihubungi</label>
+  <input id="wa" name="entry.1476928510" type="tel" inputmode="numeric" autocomplete="tel" pattern="[0-9]{9,15}" maxlength="15" title="Isi angka saja, 9 sampai 15 digit" required>
+
+  <button>Kirim presensi</button>
+</form>
+<section id="ok" role="status" hidden>
+  <p>Terima kasih, isian sudah dikirim. Lanjut masuk ke Grup Persiapan 1.</p>
+  <a href="https://chat.whatsapp.com/KWCiNKcB7e9L4fmV4dGTTh?s=qt&amp;p=a&amp;iam=2" target="_blank" rel="noopener">Masuk grup WhatsApp</a>
+  <button type="button" id="tutup">OK</button>
+</section>
+<dialog id="tanya">
+  <p>Kirim data ini? Pastikan sudah benar.</p>
+  <button type="button" id="ya">Ya, kirim</button>
+  <button type="button" id="batal">Periksa lagi</button>
+</dialog>
+<iframe name="gform" id="gform" hidden></iframe>
+</main>
+<script>
+const $=id=>document.getElementById(id), f=$('f'), tanya=$('tanya'), kirim=f.querySelector('button');
+let sent=false;
+$('wa').addEventListener('input',e=>e.target.value=e.target.value.replace(/\D/g,''));
+f.addEventListener('submit',e=>{e.preventDefault();tanya.showModal()});
+$('batal').onclick=()=>tanya.close();
+$('ya').onclick=()=>{tanya.close();sent=true;kirim.disabled=true;f.submit()};
+$('gform').addEventListener('load',()=>{
+  if(!sent)return;
+  sent=false;
+  f.hidden=true;
+  $('ok').hidden=false;
+});
+$('tutup').onclick=()=>{f.reset();kirim.disabled=false;f.hidden=false;$('ok').hidden=true};
+</script>
+</body>
+</html>
